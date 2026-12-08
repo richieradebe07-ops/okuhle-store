@@ -1,4 +1,5 @@
 import React from "react";
+import { Reveal } from "./Reveal";
 
 export function Container({
   children,
@@ -39,23 +40,25 @@ export function Section({
   return (
     <section id={id} style={{ padding: "clamp(3rem, 8vw, 6rem) 0", background }}>
       <Container>
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        {title && (
-          <h2 style={{ fontSize: "clamp(1.9rem, 5vw, 3rem)", margin: "0.75rem 0 0" }}>{title}</h2>
-        )}
-        {lead && (
-          <p
-            style={{
-              color: "var(--fg-muted)",
-              maxWidth: "42rem",
-              margin: "1rem 0 0",
-              fontSize: "1rem",
-            }}
-          >
-            {lead}
-          </p>
-        )}
-        {children && <div style={{ marginTop: title || lead ? "2.5rem" : 0 }}>{children}</div>}
+        <Reveal>
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+          {title && (
+            <h2 style={{ fontSize: "clamp(1.9rem, 5vw, 3rem)", margin: "0.75rem 0 0" }}>{title}</h2>
+          )}
+          {lead && (
+            <p
+              style={{
+                color: "var(--fg-muted)",
+                maxWidth: "42rem",
+                margin: "1rem 0 0",
+                fontSize: "1rem",
+              }}
+            >
+              {lead}
+            </p>
+          )}
+          {children && <div style={{ marginTop: title || lead ? "2.5rem" : 0 }}>{children}</div>}
+        </Reveal>
       </Container>
     </section>
   );

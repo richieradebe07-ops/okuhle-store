@@ -121,16 +121,13 @@ h3,
   color: var(--accent-fg);
   border: 1px solid var(--accent);
   cursor: pointer;
-  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .btn:hover {
   opacity: 0.88;
 }
 
-.btn:active {
-  transform: translateY(1px);
-}
+/* Hover/active transform and transition live further down, with .btn-ghost's. */
 
 .btn[disabled] {
   opacity: 0.45;
@@ -272,5 +269,242 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .petal-layer {
     display: none;
+  }
+}
+
+/*
+ * Visual & motion pass (V13).
+ *
+ * Confident type, a campaign-poster hero, scroll-driven reveals, and a
+ * couple of real micro-interactions — all built as plain CSS plus the same
+ * dual-path pattern already established by .petal-layer above (native
+ * scroll-driven animation where supported, a tiny IntersectionObserver/JS
+ * fallback elsewhere, reduced-motion always wins). No animation library was
+ * added for any of this.
+ */
+
+/* --- Oversized display type, for the hero and the one brand-statement
+   moment only. Not applied site-wide — see the reasoning in BrandStatement
+   .tsx and the hero section of app/page.tsx: this reuses the existing
+   --font-display serif rather than introducing a second typeface, just at a
+   genuinely commanding scale with tighter tracking and more weight than the
+   site's normal headings use. */
+.display-huge {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+
+/* --- Grain overlay. An inline SVG turbulence filter rendered to a tiny
+   tiled data-URI background — a few hundred bytes, not an image asset.
+   mix-blend-mode keeps it from ever flattening into a solid grey rectangle
+   over light or dark sections. Decorative only: aria-hidden where applied,
+   pointer-events: none so it never steals a tap/click. */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+[data-theme="dark"] .grain {
+  opacity: 0.08;
+}
+
+/* --- Hero: full-bleed media with a legibility scrim and a slow parallax
+   drift on scroll. The scrim is a gradient, not a flat tint, so the image
+   still reads as a photo rather than a colour wash. */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 11, 12, 0.15) 0%,
+    rgba(11, 11, 12, 0.55) 70%,
+    rgba(11, 11, 12, 0.75) 100%
+  );
+}
+
+.hero-media {
+  will-change: transform;
+}
+
+@supports (animation-timeline: scroll()) {
+  .hero-media {
+    animation-name: hero-parallax;
+    animation-timing-function: linear;
+    animation-duration: auto;
+    animation-range: entry 0% cover 60%;
+    animation-timeline: scroll(root);
+    animation-fill-mode: both;
+  }
+  @keyframes hero-parallax {
+    from {
+      transform: translate3d(0, 0, 0) scale(1.06);
+    }
+    to {
+      transform: translate3d(0, 6%, 0) scale(1.06);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-media {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* --- The one pinned/parallax moment on the homepage (components/BrandStatement.tsx).
+   position: sticky does the pinning everywhere it's supported (effectively
+   everywhere); the background shifts under it the same way the hero does. */
+.statement-pin {
+  position: sticky;
+  top: 0;
+}
+
+.statement-bg {
+  will-change: transform;
+}
+
+@supports (animation-timeline: scroll()) {
+  .statement-bg {
+    animation-name: statement-drift;
+    animation-timing-function: linear;
+    animation-duration: auto;
+    animation-range: cover 0% cover 100%;
+    animation-timeline: scroll(root);
+    animation-fill-mode: both;
+  }
+  @keyframes statement-drift {
+    from {
+      transform: scale(1.15) translate3d(0, -4%, 0);
+    }
+    to {
+      transform: scale(1.15) translate3d(0, 4%, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statement-bg {
+    animation: none !important;
+    transform: scale(1.15) !important;
+  }
+}
+
+/* --- Product cards: lift on hover/focus, image eases in slightly. :focus-within
+   covers keyboard users; touch devices don't get :hover at all (there's no
+   hover state to fake on a screen that's never been hovered), which is the
+   normal, accepted web convention — every control on this card is already
+   fully operable by tap regardless. */
+.product-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.product-card:hover,
+.product-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 32px -16px rgba(11, 11, 12, 0.25);
+}
+[data-theme="dark"] .product-card:hover,
+[data-theme="dark"] .product-card:focus-within {
+  box-shadow: 0 18px 32px -16px rgba(0, 0, 0, 0.6);
+}
+
+.product-card-media img {
+  transition: transform 0.4s ease;
+}
+.product-card:hover .product-card-media img,
+.product-card:focus-within .product-card-media img {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .product-card-media img {
+    transition: none !important;
+  }
+  .product-card:hover,
+  .product-card:focus-within {
+    transform: none;
+  }
+}
+
+/* --- Scarcity/status badge chip, overlaid on the product image. Entrance
+   plays once on mount; only ever rendered when scarcityLabel() has real
+   data behind it (lib/products.ts), never as decoration. */
+.badge-chip {
+  animation: badge-in 0.4s ease both;
+}
+@keyframes badge-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .badge-chip {
+    animation: none;
+  }
+}
+
+/* --- Image loading shimmer, gold-tinted. Toggled off (.is-loaded) once the
+   underlying <img> actually fires onLoad — see ProductCard.tsx. */
+.img-shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--bg-sunken) 30%,
+    var(--bg-raised) 50%,
+    var(--bg-sunken) 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+.img-shimmer.is-loaded {
+  animation: none;
+  background: none;
+}
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .img-shimmer {
+    animation: none;
+    background: var(--bg-sunken);
+  }
+}
+
+/* --- Buttons get a touch more life on top of the opacity/translateY they
+   already had — a small scale rather than anything that shifts layout. */
+.btn,
+.btn-ghost {
+  transition: opacity 0.2s ease, transform 0.15s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.btn:hover,
+.btn-ghost:hover {
+  transform: scale(1.025);
+}
+.btn:active,
+.btn-ghost:active {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover,
+  .btn-ghost:hover,
+  .btn:active,
+  .btn-ghost:active {
+    transform: none;
   }
 }

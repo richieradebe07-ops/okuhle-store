@@ -60,12 +60,12 @@ export function ProductCard({
 Is this available?`;
 
   return (
-    <article className="card" style={{ display: "flex", flexDirection: "column" }}>
+    <article className="card product-card" style={{ display: "flex", flexDirection: "column" }}>
       <div
         style={{
           position: "relative",
           aspectRatio: "1 / 1",
-          background: mainImage ? "#ffffff" : color.hex,
+          background: mainImage ? undefined : color.hex,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -74,12 +74,13 @@ Is this available?`;
         }}
       >
         {mainImage ? (
-          <Image
+          // Keyed by src so a colour/angle switch mounts a fresh element —
+          // its own `loaded` state then naturally starts at false for the
+          // new image, with no effect needed to reset anything by hand.
+          <ShimmeringProductImage
+            key={mainImage}
             src={mainImage}
             alt={`${product.name} in ${color.name}`}
-            fill
-            sizes="(max-width: 700px) 100vw, 33vw"
-            style={{ objectFit: "cover" }}
           />
         ) : (
           /* Fabric swatch until this colourway is photographed. Deliberately no
@@ -96,25 +97,35 @@ Is this available?`;
           </span>
         )}
 
-        {saved > 0 && (
-          <span
-            style={{
-              position: "absolute",
-              top: "0.75rem",
-              left: "0.75rem",
-              zIndex: 1,
-              background: "var(--bg)",
-              color: "var(--accent)",
-              fontSize: "0.62rem",
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              padding: "0.3rem 0.6rem",
-              border: "1px solid var(--accent)",
-            }}
-          >
-            Save {formatRand(saved)}
-          </span>
-        )}
+        <div
+          style={{
+            position: "absolute",
+            top: "0.75rem",
+            left: "0.75rem",
+            zIndex: 1,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+            gap: "0.4rem",
+          }}
+        >
+          <ScarcityBadge product={product} variant="overlay" />
+          {saved > 0 && (
+            <span
+              style={{
+                background: "var(--bg)",
+                color: "var(--accent)",
+                fontSize: "0.62rem",
+                letterSpacing: "0.16em",
+                textTransform: "uppercase",
+                padding: "0.3rem 0.6rem",
+                border: "1px solid var(--accent)",
+              }}
+            >
+              Save {formatRand(saved)}
+            </span>
+          )}
+        </div>
 
         <button
           onClick={() => toggle(product.id)}
@@ -202,8 +213,6 @@ Is this available?`;
             {product.tagline ?? product.description}
           </p>
         </div>
-
-        <ScarcityBadge product={product} />
 
         <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem" }}>
           <span className="display" style={{ fontSize: "1.5rem", color: "var(--accent)" }}>
@@ -326,6 +335,30 @@ Is this available?`;
         </p>
       </div>
     </article>
+  );
+}
+
+/**
+ * The product image plus its own loading shimmer. Mounted fresh (via `key`
+ * on the caller) whenever the colour or angle changes, so `loaded` starts
+ * false for the new image on its own — no effect, no manual reset.
+ */
+function ShimmeringProductImage({ src, alt }: { src: string; alt: string }) {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <div
+      className={`product-card-media${loaded ? " is-loaded" : " img-shimmer"}`}
+      style={{ position: "absolute", inset: 0 }}
+    >
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes="(max-width: 700px) 100vw, 33vw"
+        style={{ objectFit: "cover" }}
+        onLoad={() => setLoaded(true)}
+      />
+    </div>
   );
 }
 

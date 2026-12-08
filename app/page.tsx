@@ -5,6 +5,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { EmailSignup } from "@/components/EmailSignup";
 import { PrimaryCta } from "@/components/PrimaryCta";
 import { PetalLayer } from "@/components/PetalLayer";
+import { BrandStatement } from "@/components/BrandStatement";
 import { products, lookbook } from "@/lib/products";
 import { formatRand, site } from "@/lib/site";
 import { layBy, loyalty } from "@/lib/loyalty";
@@ -18,63 +19,92 @@ export default function Home() {
           scope recommendation. Fixed/behind everything, zero layout impact. */}
       <PetalLayer />
 
-      {/* Hero */}
-      <section style={{ borderBottom: "1px solid var(--line)" }}>
-        <Container style={{ padding: "clamp(3rem, 9vw, 7rem) clamp(1rem, 4vw, 3rem)" }}>
-          <div
+      {/* Hero — full-bleed campaign poster, not a boxed product shot. The
+          static image IS the LCP element (priority, no blur-in transition on
+          it); only the already-painted image then drifts slightly on
+          scroll, which never delays anything becoming visible or clickable. */}
+      <section
+        style={{
+          // The header above this isn't overlaid on the hero (unlike the
+          // references) — it's a normal, sticky-but-in-flow nav bar, so the
+          // hero's own height has to subtract its approximate height or the
+          // CTA at the bottom ends up just past the first viewportful.
+          position: "relative",
+          minHeight: "calc(100svh - 4.75rem)",
+          display: "flex",
+          alignItems: "flex-end",
+          overflow: "hidden",
+          borderBottom: "1px solid var(--line)",
+        }}
+      >
+        <div className="hero-media" style={{ position: "absolute", inset: 0 }}>
+          <Image
+            src="/gallery/community/gold-emblem-tee-hillside-front.jpg"
+            alt=""
+            aria-hidden="true"
+            fill
+            priority
+            sizes="100vw"
+            style={{ objectFit: "cover" }}
+          />
+          <div className="hero-scrim" aria-hidden="true" />
+          <div className="grain" aria-hidden="true" />
+        </div>
+
+        <Container
+          style={{
+            position: "relative",
+            // Extra bottom padding clears components/StickyBar.tsx, the
+            // fixed bottom action bar present on every page — without it,
+            // a hero this tall puts the CTA directly underneath that bar
+            // instead of just above it.
+            padding: "clamp(6rem, 14vw, 10rem) clamp(1rem, 4vw, 3rem) calc(clamp(2.5rem, 6vw, 4rem) + 4.5rem)",
+            width: "100%",
+          }}
+        >
+          <p className="eyebrow" style={{ color: "#f5ede0" }}>
+            Est. {site.established} · Pietermaritzburg, South Africa
+          </p>
+          <h1
+            className="display-huge"
             style={{
-              display: "grid",
-              gap: "clamp(2rem, 6vw, 4rem)",
-              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-              alignItems: "center",
+              fontSize: "clamp(3.2rem, 11vw, 8.5rem)",
+              margin: "1rem 0 0",
+              color: "#f5ede0",
+              textShadow: "0 2px 24px rgba(11,11,12,0.35)",
             }}
           >
-            <div>
-              <p className="eyebrow">Est. {site.established} · Pietermaritzburg, South Africa</p>
-              <h1 style={{ fontSize: "clamp(2.8rem, 9vw, 5.5rem)", margin: "1.25rem 0 0" }}>
-                {site.heroHeadline[0]}
-                <br />
-                <span style={{ color: "var(--accent)" }}>{site.heroHeadline[1]}</span>
-              </h1>
-              <p style={{ color: "var(--fg-muted)", maxWidth: "34rem", margin: "1.5rem 0 2rem" }}>
-                {site.heroSub}
-              </p>
-              <p
-                style={{
-                  color: "var(--fg)",
-                  fontSize: "1.05rem",
-                  margin: "-1rem 0 1.75rem",
-                }}
-              >
-                For people who give a damn what they put on.
-              </p>
-              <PrimaryCta
-                showSupport
-                secondary={{ label: "or browse the collection", href: "/shop" }}
-              />
-            </div>
-
-            <div
-              style={{
-                position: "relative",
-                aspectRatio: "4 / 5",
-                background: "#ffffff",
-                border: "1px solid var(--line)",
-                overflow: "hidden",
-              }}
-            >
-              <Image
-                src="/products/golf-tee/sand.jpg"
-                alt="The Okuhle golf tee in sand"
-                fill
-                priority
-                sizes="(max-width: 700px) 100vw, 45vw"
-                style={{ objectFit: "contain" }}
-              />
-            </div>
-          </div>
+            {site.heroHeadline[0]}
+            <br />
+            <span style={{ color: "var(--gold-bright)" }}>{site.heroHeadline[1]}</span>
+          </h1>
+          <p
+            style={{
+              color: "#f5ede0",
+              opacity: 0.85,
+              maxWidth: "34rem",
+              margin: "1.5rem 0 2rem",
+            }}
+          >
+            {site.heroSub}
+          </p>
+          <p
+            style={{
+              color: "#f5ede0",
+              fontSize: "1.05rem",
+              margin: "-1rem 0 1.75rem",
+            }}
+          >
+            For people who give a damn what they put on.
+          </p>
+          <PrimaryCta
+            showSupport
+            secondary={{ label: "or browse the collection", href: "/shop" }}
+          />
         </Container>
       </section>
+
+      <BrandStatement />
 
       {/* Story */}
       <Section

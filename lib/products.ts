@@ -223,6 +223,7 @@ export const products: Product[] = [
     sizes: ONE_SIZE,
     images: [],
     active: true,
+    restockStatus: "new",
   },
   {
     id: "bucket-hat",
@@ -239,6 +240,7 @@ export const products: Product[] = [
     sizes: ONE_SIZE,
     images: [],
     active: true,
+    restockStatus: "new",
   },
   {
     id: "shorts",
@@ -259,6 +261,7 @@ export const products: Product[] = [
     sizes: SIZES,
     images: [],
     active: true,
+    restockStatus: "new",
   },
 ];
 

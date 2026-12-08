@@ -103,7 +103,9 @@ export function Footer() {
               </a>
             </span>
           </span>
-          <span>Beautifully Bold — Est. {site.established}</span>
+          <span className="display" style={{ fontSize: "0.95rem", letterSpacing: "0.02em" }}>
+            Beautifully Bold — Est. {site.established}
+          </span>
         </div>
       </div>
     </footer>

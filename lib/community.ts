@@ -122,4 +122,12 @@ export const communityShots: CommunityShot[] = [
     src: "/gallery/community/woman-grey-shorts-emblem-hedge.jpg",
     alt: "The OKUHLE shorts in grey, out and about",
   },
+  {
+    src: "/gallery/community/woman-white-emblem-tee-outdoors.jpg",
+    alt: "The OKUHLE tee in white, out and about",
+  },
+  {
+    src: "/gallery/community/toddler-yellow-longsleeve-bucket-hat-hallway.jpg",
+    alt: "A young OKUHLE fan in the yellow long-sleeve and bucket hat",
+  },
 ];

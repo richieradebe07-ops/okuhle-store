@@ -5,7 +5,7 @@ import { LegalDetail, Outstanding } from "@/components/Outstanding";
 import { formatRand, site } from "@/lib/site";
 import { legal } from "@/lib/legal";
 import { products } from "@/lib/products";
-import { layBy, layByMonthly, loyalty } from "@/lib/loyalty";
+import { layBy, layByMonthly } from "@/lib/loyalty";
 
 export const metadata: Metadata = { title: "Terms & Conditions" };
 
@@ -155,16 +155,6 @@ export default function TermsPage() {
           <p>
             Bulk pricing is available on multiples and is quoted per order. The quoted total,
             including delivery, is what you pay.
-          </p>
-
-          <h2>Rewards</h2>
-          <p>
-            Rewards are free — there is no subscription or fee. You earn 1 point per{" "}
-            {formatRand(loyalty.randPerPoint)} spent, rounded down, and {loyalty.redeemPoints} points
-            redeems {formatRand(loyalty.redeemValueRand)} off a future order. Points carry no cash
-            value, cannot be transferred, and lapse after {loyalty.expiryMonths} months with no
-            activity on your account. We may change the earn or redemption rate for future orders,
-            but never retroactively on points already earned.
           </p>
 
           <h2>Our designs</h2>

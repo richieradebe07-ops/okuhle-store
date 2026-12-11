@@ -74,8 +74,8 @@ export default function AboutPage() {
           <Link className="btn" href="/shop">
             Shop the range
           </Link>
-          <Link className="btn btn-ghost" href="/loyalty">
-            Free rewards
+          <Link className="btn btn-ghost" href="/faq">
+            FAQ
           </Link>
         </div>
       </Section>

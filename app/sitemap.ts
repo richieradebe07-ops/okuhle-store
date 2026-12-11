@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/lib/products";
-import { drops } from "@/lib/drops";
 import { siteUrl } from "@/lib/site";
 
 /**
@@ -19,11 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1 },
     { path: "/shop", priority: 0.9 },
     { path: "/about", priority: 0.7 },
-    { path: "/drops", priority: 0.7 },
-    { path: "/gallery", priority: 0.6 },
-    { path: "/okuhle-plus", priority: 0.8 },
-    { path: "/loyalty", priority: 0.6 },
-    { path: "/reviews", priority: 0.7 },
     { path: "/faq", priority: 0.5 },
     { path: "/order", priority: 0.6 },
     { path: "/shipping", priority: 0.4 },
@@ -45,10 +39,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: now,
         priority: 0.8,
       })),
-    ...drops.map((drop) => ({
-      url: `${base}/drops/${drop.slug}`,
-      lastModified: now,
-      priority: 0.6,
-    })),
   ];
 }

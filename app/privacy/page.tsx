@@ -136,8 +136,8 @@ export default function PrivacyPage() {
           <h2>Keeping it safe</h2>
           <p>
             The site is served over HTTPS. Payment card details are handled entirely by our payment
-            provider — they never reach our systems. Access to order and account information is
-            limited to the people who need it to fulfil your order.
+            provider — they never reach our systems. Access to order information is limited to the
+            people who need it to fulfil your order.
           </p>
 
           <h2>Your rights</h2>
@@ -160,9 +160,9 @@ export default function PrivacyPage() {
           <h2>Marketing</h2>
           <p>
             We only send marketing email to people who asked for it. It is never a condition of
-            buying from us or having an account. Every email has an unsubscribe link, and you can
-            also tell us to stop by email or on WhatsApp — we&apos;ll action it however it reaches
-            us. Opting out does not affect your account or your ability to order.
+            buying from us. Every email has an unsubscribe link, and you can also tell us to stop
+            by email or on WhatsApp — we&apos;ll action it however it reaches us. Opting out does
+            not affect your ability to order.
           </p>
 
           <h2>Cookies and what this site stores</h2>

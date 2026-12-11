@@ -5,18 +5,8 @@ import { Container } from "@/components/Section";
 import { ProductCard } from "@/components/ProductCard";
 import { getProduct, products } from "@/lib/products";
 import { formatRand, site, siteUrl, whatsappLink } from "@/lib/site";
-import { layBy, layByMonthly, loyalty, pointsFor } from "@/lib/loyalty";
+import { layBy, layByMonthly } from "@/lib/loyalty";
 import { payfastConfigured } from "@/lib/payfast";
-import { ReviewForm } from "@/components/ReviewForm";
-import { ReviewList, RatingBreakdown } from "@/components/ReviewList";
-import { publishedForProduct, summaryForProduct } from "@/lib/reviews";
-
-/**
- * These pages are prerendered, so without this a review approved today would
- * not appear until the next deploy. Five minutes keeps them fast and
- * indexable while still picking up newly published reviews on their own.
- */
-export const revalidate = 300;
 
 export function generateStaticParams() {
   return products.map((p) => ({ id: p.id }));
@@ -40,12 +30,6 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
   const related = products.filter((p) => p.id !== product.id).slice(0, 3);
 
-  // Read alongside each other rather than in sequence; neither needs the other.
-  const [reviews, summary] = await Promise.all([
-    publishedForProduct(product.id),
-    summaryForProduct(product.id),
-  ]);
-
   const base = siteUrl();
   const productImages = product.colors
     .map((c) => c.image)
@@ -59,15 +43,6 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
     description: product.description,
     ...(productImages.length > 0 ? { image: productImages } : {}),
     brand: { "@type": "Brand", name: site.name },
-    ...(summary && summary.count > 0
-      ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: summary.average,
-            reviewCount: summary.count,
-          },
-        }
-      : {}),
     offers: {
       "@type": "Offer",
       url: `${base}/shop/${product.id}`,
@@ -125,10 +100,6 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
               term="Lay-by"
               value={`${formatRand(layByMonthly(product.price))} a month over ${layBy.months} months. ${layBy.note}`}
             />
-            <Detail
-              term="Rewards"
-              value={`Earns ${pointsFor(product.price)} points. ${loyalty.redeemPoints} points is ${formatRand(loyalty.redeemValueRand)} off a future order — free, no subscription.`}
-            />
           </dl>
 
           {/* Sizing help sits next to the decision, not buried in the FAQ. */}
@@ -150,66 +121,12 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           </div>
 
           <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1.5rem" }}>
-            <Link className="btn btn-ghost" href="/loyalty">
-              Free rewards
-            </Link>
             <Link className="btn btn-ghost" href="/shipping#lay-by">
               Shipping &amp; lay-by
             </Link>
           </div>
         </div>
       </div>
-
-      {/* scrollMarginTop keeps the heading clear of the sticky header when
-          arriving from a #reviews link — from an order, a shop card, or the
-          reviews page. */}
-      <section
-        id="reviews"
-        style={{ marginTop: "clamp(3rem, 8vw, 5rem)", scrollMarginTop: "5.5rem" }}
-      >
-        <div style={{ borderBottom: "1px solid var(--line)", paddingBottom: "1.5rem" }}>
-          <h2 style={{ fontSize: "clamp(1.6rem, 4vw, 2.2rem)", margin: "0 0 1.25rem" }}>
-            What people say
-          </h2>
-          {summary && <RatingBreakdown summary={summary} />}
-        </div>
-
-        <div
-          style={{
-            display: "grid",
-            gap: "clamp(2rem, 5vw, 3.5rem)",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-            marginTop: "2rem",
-          }}
-        >
-          <div>
-            {reviews.length > 0 ? (
-              <ReviewList reviews={reviews} />
-            ) : (
-              <div className="card" style={{ padding: "1.75rem" }}>
-                <h3 style={{ margin: 0, fontSize: "1.1rem" }}>No reviews yet</h3>
-                <p
-                  style={{
-                    color: "var(--fg-muted)",
-                    margin: "0.75rem 0 0",
-                    fontSize: "0.92rem",
-                  }}
-                >
-                  Nothing here yet — and we would rather show you that than pad the page out.
-                  If you have worn this one, yours would be the first.
-                </p>
-              </div>
-            )}
-          </div>
-
-          <div>
-            <h3 style={{ margin: "0 0 1.25rem", fontSize: "1.1rem" }}>
-              Worn this? Tell the next person.
-            </h3>
-            <ReviewForm productId={product.id} productName={product.name} />
-          </div>
-        </div>
-      </section>
 
       <section style={{ marginTop: "clamp(3rem, 8vw, 5rem)" }}>
         <p className="eyebrow">You may also like</p>

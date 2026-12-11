@@ -6,9 +6,10 @@ import { EmailSignup } from "@/components/EmailSignup";
 import { PrimaryCta } from "@/components/PrimaryCta";
 import { PetalLayer } from "@/components/PetalLayer";
 import { BrandStatement } from "@/components/BrandStatement";
-import { products, lookbook } from "@/lib/products";
-import { formatRand, site } from "@/lib/site";
-import { layBy, loyalty } from "@/lib/loyalty";
+import { products } from "@/lib/products";
+import { communityShots } from "@/lib/community";
+import { site } from "@/lib/site";
+import { layBy } from "@/lib/loyalty";
 
 export default function Home() {
   const featured = products.slice(0, 3);
@@ -171,11 +172,11 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* Rewards + lay-by */}
+      {/* Lay-by */}
       <Section
-        eyebrow="Rewards"
-        title="Free rewards, no subscription"
-        lead="No monthly fee, nothing to cancel. Make an account and you earn on every order."
+        eyebrow="Easy payment"
+        title={`Pay over ${layBy.months} months`}
+        lead="No interest, no admin fee, no credit check. Arranged with you directly on WhatsApp."
       >
         <div
           style={{
@@ -185,16 +186,9 @@ export default function Home() {
           }}
         >
           {[
-            {
-              t: `${formatRand(loyalty.redeemValueRand)} back`,
-              d: `Every ${formatRand(loyalty.randPerPoint)} spent earns a point. ${loyalty.redeemPoints} points is ${formatRand(loyalty.redeemValueRand)} off.`,
-            },
-            { t: "48 hours early", d: "Shop new drops before they go public." },
-            { t: "Birthday month", d: "15% off one order during your birthday month." },
-            {
-              t: `Pay over ${layBy.months} months`,
-              d: "Lay-by on every piece. No interest, no admin fee.",
-            },
+            { t: "No interest", d: "The price you see is the price you pay — split over time." },
+            { t: "No admin fee", d: "Nothing added for the convenience of paying it off." },
+            { t: "Bulk pricing", d: "Ordering more than one piece? Ask on WhatsApp for a rate." },
           ].map((b) => (
             <div key={b.t} className="card" style={{ padding: "1.5rem" }}>
               <h3 style={{ margin: 0, fontSize: "1.4rem", color: "var(--accent)" }}>{b.t}</h3>
@@ -205,13 +199,13 @@ export default function Home() {
           ))}
         </div>
         <div style={{ marginTop: "2.5rem" }}>
-          <Link className="btn" href="/loyalty">
-            How rewards work
+          <Link className="btn" href="/shipping#lay-by">
+            How lay-by works
           </Link>
         </div>
       </Section>
 
-      {/* Community */}
+      {/* Community — real customers, sent in rather than shot in studio. */}
       <Section
         eyebrow="The community"
         title="Worn in the wild"
@@ -225,20 +219,27 @@ export default function Home() {
             gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
           }}
         >
-          {lookbook()
-            .filter((_, i) => i % 3 === 0)
-            .slice(0, 4)
+          {[
+            "woman-white-emblem-tee-outdoors.jpg",
+            "toddler-yellow-longsleeve-bucket-hat-hallway.jpg",
+            "terminator-tee-front.jpg",
+            "at-the-beach.jpg",
+            "okuhle-polo-pavilion-westville.jpg",
+            "grey-emblem-tee-outdoor-jacket.jpg",
+            "pink-tee-storefront.jpg",
+            "woman-black-shorts-seaside-street.jpg",
+          ]
+            .map((file) => communityShots.find((s) => s.src.endsWith(file)))
+            .filter((shot): shot is NonNullable<typeof shot> => Boolean(shot))
             .map((shot) => (
-              <Link
+              <div
                 key={shot.src}
-                href={shot.href}
                 style={{
                   position: "relative",
                   aspectRatio: "1 / 1",
                   background: "#ffffff",
                   border: "1px solid var(--line)",
                   overflow: "hidden",
-                  display: "block",
                 }}
               >
                 <Image
@@ -248,13 +249,21 @@ export default function Home() {
                   sizes="(max-width: 700px) 50vw, 25vw"
                   style={{ objectFit: "cover" }}
                 />
-              </Link>
+              </div>
             ))}
         </div>
-        <div style={{ marginTop: "2rem" }}>
-          <Link className="btn btn-ghost" href="/gallery">
-            See the gallery
-          </Link>
+        <div style={{ marginTop: "2rem", display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+          {site.socials.slice(0, 2).map((s) => (
+            <a
+              key={s.name}
+              className="btn btn-ghost"
+              href={s.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Tag us on {s.name}
+            </a>
+          ))}
         </div>
       </Section>
 

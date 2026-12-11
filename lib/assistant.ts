@@ -61,13 +61,6 @@ export const quickReplies: Reply[] = [
     action: { label: "See the range", href: "/shop" },
   },
   {
-    id: "rewards",
-    question: "Do you have rewards?",
-    answer: () =>
-      "Yes, and they're free — no subscription. Every R100 you spend earns a point, and 10 points takes R100 off a future order. You also get early access to drops and 15% off one order in your birthday month.",
-    action: { label: "How rewards work", href: "/loyalty" },
-  },
-  {
     id: "location",
     question: "Where are you based?",
     answer: () =>

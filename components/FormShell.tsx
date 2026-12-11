@@ -2,12 +2,12 @@ import Link from "next/link";
 import { Emblem } from "./Logo";
 
 /**
- * The frame around login, signup and password pages.
+ * The frame around single-purpose forms like order tracking.
  *
  * One narrow column, one job per page, and the emblem used once — the way the
  * old site used it: as a mark, not as wallpaper.
  */
-export function AuthShell({
+export function FormShell({
   eyebrow,
   title,
   lead,
@@ -129,46 +129,5 @@ export function Notice({
     >
       {children}
     </p>
-  );
-}
-
-/**
- * A consent checkbox. Never checked by default — `defaultChecked` is not a
- * prop this component accepts, which is the cheapest way to make sure nobody
- * pre-ticks one by accident later.
- */
-export function ConsentCheckbox({
-  name,
-  checked,
-  onChange,
-  children,
-}: {
-  name: string;
-  checked: boolean;
-  onChange: (value: boolean) => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <label
-      style={{
-        display: "flex",
-        gap: "0.7rem",
-        alignItems: "flex-start",
-        marginBottom: "1rem",
-        fontSize: "0.85rem",
-        color: "var(--fg-muted)",
-        cursor: "pointer",
-        lineHeight: 1.5,
-      }}
-    >
-      <input
-        type="checkbox"
-        name={name}
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
-        style={{ width: "auto", marginTop: "0.2rem", flexShrink: 0 }}
-      />
-      <span>{children}</span>
-    </label>
   );
 }

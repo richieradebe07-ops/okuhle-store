@@ -91,27 +91,6 @@ export const faqs: FaqSection[] = [
     ],
   },
   {
-    title: "Rewards",
-    items: [
-      {
-        q: "Do you have a membership or subscription?",
-        a: "No, and deliberately so. We worked out that a monthly fee only pays for itself if you buy several pieces every month, which almost nobody does — it would have cost most people more than it saved them. The rewards are free with an account instead.",
-      },
-      {
-        q: "How do points work?",
-        a: "Every R100 you spend earns 1 point, rounded down. 10 points takes R100 off a future order. Points are added automatically when your payment clears — there is no code to enter.",
-      },
-      {
-        q: "Do points expire?",
-        a: "After 12 months with no activity on your account, yes. We would rather say that upfront than bury it in the terms.",
-      },
-      {
-        q: "What else do I get with an account?",
-        a: "Early access to new drops 48 hours before they go public, 15% off one order during your birthday month, and first notification when a sold-out size is restocked.",
-      },
-    ],
-  },
-  {
     title: "Returns & care",
     items: [
       {

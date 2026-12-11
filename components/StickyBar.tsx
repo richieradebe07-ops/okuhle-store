@@ -6,15 +6,8 @@ import { rungFor } from "@/lib/ladder";
 import { useVisitorState } from "./VisitorStateProvider";
 import { site, whatsappLink } from "@/lib/site";
 
-/**
- * Pages that already have exactly one job.
- *
- * A bar reading "Join the list" across the bottom of the signup form is two
- * things at once: a second competing ask, and something sitting on top of the
- * consent checkboxes. Same for the account area, where the person is already
- * as far up the ladder as this bar can push them.
- */
-const SUPPRESSED = ["/login", "/signup", "/forgot-password", "/reset-password", "/track", "/account"];
+/** The order-tracking form already has exactly one job. */
+const SUPPRESSED = ["/track"];
 
 /**
  * One primary action, fixed to the bottom. The rung decides what it is.

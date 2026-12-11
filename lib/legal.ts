@@ -82,7 +82,6 @@ export const legal = {
   /** How long each category of personal information is kept. */
   retention: [
     ["Order records", "5 years — required for tax and accounting"],
-    ["Account details", "Until you delete the account"],
     ["Newsletter subscription", "Until you unsubscribe"],
     ["Support chat transcripts", "12 months, then deleted"],
     ["Website request logs", "Kept by our host for a short period for security"],

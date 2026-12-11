@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Field, Notice } from "@/components/AuthShell";
+import { Field, Notice } from "@/components/FormShell";
 import { formatRand, site, whatsappLink } from "@/lib/site";
 
 type Found = {

@@ -31,8 +31,8 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         // Nothing here is secret, but there is no reason for a crawler to
-        // index someone's account area or an order-status form.
-        disallow: ["/account", "/account/", "/api/", "/login", "/signup", "/reset-password", "/track"],
+        // index the API routes or an order-status form.
+        disallow: ["/api/", "/track"],
       },
     ],
     sitemap: `${siteUrl()}/sitemap.xml`,

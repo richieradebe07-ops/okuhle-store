@@ -17,6 +17,8 @@ deliberately (see the rewards work), so no recurring API is used.
 | Checkout initiation | `app/api/checkout/route.ts` |
 | ITN webhook (4-step validation) | `app/api/webhooks/payfast/route.ts` |
 | Buy Now button | `components/BuyNow.tsx` |
+| Cart rules and tests | `lib/cart.ts`, `lib/cart.test.mjs` |
+| Cart page | `app/cart` |
 | Return / cancel pages | `app/order-confirmed`, `app/order-cancelled` |
 | Order store (dev only — see blocker) | `lib/orders.ts` |
 
@@ -43,6 +45,17 @@ checkout in production** while `hasDurableOrderStore()` returns false. You will 
 To finish: implement `OrderStore` against Supabase (the interface is already defined),
 and flip `hasDurableOrderStore()` to true. That is the only thing standing between this
 and live payments.
+
+---
+
+## The cart
+
+- One cart is one order and one payment. Several pieces are written into the order's
+  `product_name`, with `product_id` set to `cart`, so no database change is needed.
+- Collection orders can be paid online. **Courier orders go to WhatsApp until
+  `delivery.courierFee` is set in `lib/site.ts`**, because the terms promise the full
+  amount, delivery included, before any payment. Set the flat rate in rand and courier
+  orders can be paid online too, with the fee added.
 
 ---
 

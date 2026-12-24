@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { PhoneDock } from "@/components/PhoneDock";
 import { StickyBar } from "@/components/StickyBar";
 import { WishlistProvider } from "@/components/WishlistProvider";
 import { Countdown } from "@/components/Countdown";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main>{children}</main>
           <Footer />
           <StickyBar />
+          <PhoneDock />
           <Assistant />
         </WishlistProvider>
         </VisitorStateProvider>

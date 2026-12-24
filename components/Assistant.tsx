@@ -68,10 +68,10 @@ export function Assistant() {
         <button
           onClick={() => setOpen(true)}
           aria-label="Open help"
+          className="help-btn"
           style={{
             position: "fixed",
             right: "1rem",
-            bottom: "4.5rem",
             zIndex: 45,
             width: "3rem",
             height: "3rem",
@@ -94,6 +94,7 @@ export function Assistant() {
           role="dialog"
           aria-label="Help"
           aria-modal="false"
+          className="help-panel"
           style={{
             position: "fixed",
             right: 0,
@@ -103,9 +104,6 @@ export function Assistant() {
             height: "min(100dvh, 34rem)",
             display: "flex",
             flexDirection: "column",
-            background: "var(--bg)",
-            border: "1px solid var(--line)",
-            boxShadow: "0 -8px 40px rgba(0,0,0,0.28)",
           }}
         >
           <header
@@ -144,6 +142,7 @@ export function Assistant() {
                     marginLeft: m.from === "user" ? "auto" : 0,
                     padding: "0.7rem 0.9rem",
                     fontSize: "0.88rem",
+                    borderRadius: "18px",
                     whiteSpace: "pre-wrap",
                     background: m.from === "user" ? "var(--accent)" : "var(--bg-raised)",
                     color: m.from === "user" ? "var(--accent-fg)" : "var(--fg)",

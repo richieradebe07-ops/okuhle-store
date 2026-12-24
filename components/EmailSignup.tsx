@@ -52,7 +52,7 @@ export function EmailSignup() {
   }
 
   return (
-    <div style={{ maxWidth: "30rem" }}>
+    <div className="glass form-card" style={{ maxWidth: "34rem" }}>
       <form onSubmit={submit}>
         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
           <input

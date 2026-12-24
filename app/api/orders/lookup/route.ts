@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { serviceQuery, supabaseConfigured, fromCents } from "@/lib/supabase";
+import { describeOrder } from "@/lib/cart";
 import { clientIp, rateLimit } from "@/lib/rateLimit";
 
 /**
@@ -25,6 +26,7 @@ type OrderRow = {
   created_at: string;
   status: "pending" | "paid" | "failed" | "cancelled";
   amount_cents: number;
+  product_id: string;
   product_name: string;
   colour: string;
   size: string;
@@ -88,7 +90,7 @@ export async function POST(request: Request) {
   let rows: OrderRow[];
   try {
     rows = await serviceQuery<OrderRow[]>(
-      `orders?id=eq.${encodeURIComponent(orderId)}&select=id,created_at,status,amount_cents,product_name,colour,size,paid_at,buyer_email&limit=1`
+      `orders?id=eq.${encodeURIComponent(orderId)}&select=id,created_at,status,amount_cents,product_id,product_name,colour,size,paid_at,buyer_email&limit=1`
     );
   } catch (err) {
     console.error("[lookup] query failed:", err);
@@ -106,7 +108,12 @@ export async function POST(request: Request) {
       status: order.status,
       placedAt: order.created_at,
       paidAt: order.paid_at,
-      item: `${order.product_name} — ${order.colour}, size ${order.size}`,
+      item: describeOrder({
+        productId: order.product_id,
+        productName: order.product_name,
+        colour: order.colour,
+        size: order.size,
+      }),
       amount: fromCents(order.amount_cents),
     },
   });

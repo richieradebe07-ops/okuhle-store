@@ -1,8 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
+import { useCart } from "@/lib/useCart";
+import { GlassPill } from "./GlassPill";
+import { Icon } from "./Icons";
 import { Emblem, Wordmark } from "./Logo";
 import { useWishlist } from "./WishlistProvider";
 
@@ -38,7 +42,20 @@ function ThemeToggle() {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
   const { items } = useWishlist();
+  const { count } = useCart();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    const frame = requestAnimationFrame(onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -49,34 +66,53 @@ export function Header() {
 
   return (
     <>
-      <header className="site-header">
-        <Link href="/" className="brand" onClick={() => setOpen(false)}>
-          <Emblem size={38} />
-          <Wordmark />
-        </Link>
-
-        <nav className="desktop-nav">
-          {site.nav.map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="header-actions">
-          <ThemeToggle />
-          <Link href="/wishlist" className="icon-btn" aria-label="Wishlist">
-            ♥
-            {items.length > 0 && <span className="badge">{items.length}</span>}
+      <header className="site-header" data-floating={scrolled || undefined}>
+        <div className="site-header__bar">
+          <Link href="/" className="brand" onClick={() => setOpen(false)}>
+            <Emblem size={38} />
+            <Wordmark />
           </Link>
-          <button
-            className="icon-btn menu-btn"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-          >
-            {open ? "✕" : "☰"}
-          </button>
+
+          <nav className="glass glass-tabs desktop-nav" aria-label="Main">
+            <GlassPill activeKey={pathname} followHover />
+            {site.nav.map((item) => {
+              const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`glass-tabs__tab${active ? " is-active" : ""}`}
+                  aria-current={pathname === item.href ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="header-actions">
+            <ThemeToggle />
+            <Link href="/wishlist" className="icon-btn" aria-label="Wishlist">
+              ♥
+              {items.length > 0 && <span className="count-badge">{items.length}</span>}
+            </Link>
+            <Link
+              href="/cart"
+              className="icon-btn"
+              aria-label={count > 0 ? `Cart, ${count} in it` : "Cart"}
+            >
+              <Icon name="cart" size={18} />
+              {count > 0 && <span className="count-badge">{count}</span>}
+            </Link>
+            <button
+              className="icon-btn menu-btn"
+              onClick={() => setOpen((v) => !v)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+            >
+              {open ? "✕" : "☰"}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -92,134 +128,6 @@ export function Header() {
         </div>
       )}
 
-      <style jsx>{`
-        .site-header {
-          position: sticky;
-          top: 0;
-          z-index: 50;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 1rem;
-          padding: 0.9rem clamp(1rem, 4vw, 3rem);
-          background: color-mix(in srgb, var(--bg) 88%, transparent);
-          backdrop-filter: blur(12px);
-          border-bottom: 1px solid var(--line);
-        }
-        .brand {
-          display: flex;
-          align-items: center;
-          gap: 0.7rem;
-          text-decoration: none;
-          color: var(--fg);
-        }
-        .desktop-nav {
-          display: none;
-          gap: 1.75rem;
-        }
-        .desktop-nav :global(a) {
-          color: var(--fg-muted);
-          text-decoration: none;
-          font-size: 0.78rem;
-          letter-spacing: 0.16em;
-          text-transform: uppercase;
-          transition: color 0.2s ease;
-        }
-        .desktop-nav :global(a:hover) {
-          color: var(--accent);
-        }
-        .header-actions {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-        }
-        .header-actions :global(.icon-btn) {
-          position: relative;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          width: 2.4rem;
-          height: 2.4rem;
-          border-radius: 50%;
-          border: 1px solid var(--line);
-          background: transparent;
-          color: var(--fg);
-          font-size: 1rem;
-          cursor: pointer;
-          text-decoration: none;
-          transition: border-color 0.2s ease, color 0.2s ease;
-        }
-        .header-actions :global(.icon-btn:hover) {
-          border-color: var(--accent);
-          color: var(--accent);
-        }
-        .header-actions :global(.badge) {
-          position: absolute;
-          top: -2px;
-          right: -2px;
-          min-width: 1.1rem;
-          height: 1.1rem;
-          padding: 0 0.25rem;
-          border-radius: 999px;
-          background: var(--accent);
-          color: var(--accent-fg);
-          font-size: 0.62rem;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .mobile-menu {
-          position: fixed;
-          inset: 0;
-          z-index: 60;
-          background: color-mix(in srgb, var(--bg-sunken) 92%, transparent);
-          backdrop-filter: blur(6px);
-          display: flex;
-          justify-content: flex-end;
-        }
-        .mobile-menu nav {
-          display: flex;
-          flex-direction: column;
-          gap: 1.5rem;
-          padding: 6rem 2.5rem 2rem;
-          min-width: min(70vw, 320px);
-          background: var(--bg);
-          border-left: 1px solid var(--line);
-          /* The panel is pinned to the full viewport height (.mobile-menu is
-             inset: 0), but its content (nav links, each now a 44px tap
-             target) can be taller than that on a real phone. Without a
-             height + scroll of its own, links past the bottom of the
-             screen were simply unreachable. */
-          height: 100%;
-          overflow-y: auto;
-          -webkit-overflow-scrolling: touch;
-        }
-        .mobile-menu :global(a) {
-          color: var(--fg);
-          text-decoration: none;
-          font-size: 1rem;
-          letter-spacing: 0.2em;
-          text-transform: uppercase;
-          /* 44px minimum tap target (WCAG 2.5.5) — the font's own line-height
-             alone was well under that. */
-          display: flex;
-          align-items: center;
-          min-height: 44px;
-        }
-        .mobile-menu :global(a:hover) {
-          color: var(--accent);
-        }
-        /* The nav is short enough now (5 items) to fit the conventional
-           tablet breakpoint — re-measure this if nav items are added back. */
-        @media (min-width: 900px) {
-          .desktop-nav {
-            display: flex;
-          }
-          .menu-btn {
-            display: none !important;
-          }
-        }
-      `}</style>
     </>
   );
 }

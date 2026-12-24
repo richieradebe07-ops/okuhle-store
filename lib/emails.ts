@@ -1,6 +1,7 @@
 import { sendEmail, emailConfig, type SendResult } from "./email";
 import { formatRand, site } from "./site";
 import type { Order } from "./orders";
+import { describeOrder } from "./cart";
 
 /**
  * The transactional emails, one typed function each.
@@ -29,6 +30,7 @@ function footer() {
 /** 1. Order confirmation → customer */
 export async function sendOrderConfirmation(order: Order): Promise<SendResult> {
   if (!order.buyerEmail) return { ok: false, error: "order has no email" };
+  const collecting = order.deliveryAddress?.startsWith("Collection") ?? false;
 
   return sendEmail({
     to: order.buyerEmail,
@@ -37,16 +39,21 @@ export async function sendOrderConfirmation(order: Order): Promise<SendResult> {
       `Thanks — we've got your order and your payment has cleared.`,
       "",
       `Order number: ${order.id}`,
-      `${order.productName} — ${order.colour}, size ${order.size}`,
+      describeOrder(order),
+      ...(order.deliveryAddress ? [`Delivery: ${order.deliveryAddress}`] : []),
       `Paid: ${formatRand(order.amount)}`,
       "",
       "WHAT HAPPENS NOW",
       "1. We make your piece. Everything is made to order, so allow 2–3 working days.",
-      "2. We hand it to the courier and send you the tracking number on WhatsApp.",
-      "3. It arrives:",
-      ...DELIVERY_TIMES.map((d) => `   • ${d}`),
-      "",
-      "Those delivery times are estimates, not guarantees — couriers occasionally run late.",
+      ...(collecting
+        ? ["2. We message you on WhatsApp when it's ready, and agree a time to collect."]
+        : [
+            "2. We hand it to the courier and send you the tracking number on WhatsApp.",
+            "3. It arrives:",
+            ...DELIVERY_TIMES.map((d) => `   • ${d}`),
+            "",
+            "Those delivery times are estimates, not guarantees — couriers occasionally run late.",
+          ]),
       "",
       `Anything wrong, or need to change a size? Message us on WhatsApp with your order`,
       `number and a person will answer.`,
@@ -65,17 +72,19 @@ export async function sendOwnerOrderAlert(
   buyer?: { name?: string; phone?: string; address?: string }
 ): Promise<SendResult> {
   const { ownerEmail } = emailConfig();
+  const item = describeOrder(order);
+  // Mail servers cut very long subjects; the full list is in the email itself.
+  const shortItem = item.length > 90 ? `${item.slice(0, 87)}…` : item;
   const who = buyer?.name ?? order.buyerEmail ?? "unknown buyer";
 
   return sendEmail({
     to: ownerEmail,
-    subject: `New order — ${formatRand(order.amount)} ${order.productName} (${order.colour}, ${order.size}) — ${who}`,
+    subject: `New order — ${formatRand(order.amount)} ${shortItem} — ${who}`,
     text: [
       `NEW ORDER — ${formatRand(order.amount)} paid`,
       "",
-      `Item:     ${order.productName}`,
-      `Colour:   ${order.colour}`,
-      `Size:     ${order.size}`,
+      `Order:    ${item}`,
+      ...(order.deliveryFee ? [`Delivery: ${formatRand(order.deliveryFee)} (included above)`] : []),
       `Order no: ${order.id}`,
       `PayFast:  ${order.pfPaymentId ?? "—"}`,
       "",

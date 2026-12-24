@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatRand } from "@/lib/site";
+import { startPayment } from "@/lib/startPayment";
 
 /**
  * Starts a PayFast checkout. The server builds and signs the field set; this
@@ -34,27 +35,7 @@ export function BuyNow({
     setBusy(true);
     setError("");
     try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ productId, colour, size }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Could not start checkout.");
-
-      // Hand off to PayFast with the signed fields.
-      const form = document.createElement("form");
-      form.method = "POST";
-      form.action = data.action;
-      for (const [name, value] of Object.entries(data.fields as Record<string, string>)) {
-        const input = document.createElement("input");
-        input.type = "hidden";
-        input.name = name;
-        input.value = value;
-        form.appendChild(input);
-      }
-      document.body.appendChild(form);
-      form.submit();
+      await startPayment({ productId, colour, size });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not start checkout.");
       setBusy(false);
@@ -63,7 +44,7 @@ export function BuyNow({
 
   return (
     <div>
-      <button className="btn" onClick={buy} disabled={busy} style={{ width: "100%" }}>
+      <button className="btn btn-ghost" onClick={buy} disabled={busy} style={{ width: "100%" }}>
         {busy ? "Taking you to PayFast…" : `Buy now — ${formatRand(price)}`}
       </button>
       {error && (

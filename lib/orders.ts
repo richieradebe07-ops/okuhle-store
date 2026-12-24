@@ -16,6 +16,10 @@ export type Order = {
   buyerEmail?: string;
   buyerName?: string;
   buyerPhone?: string;
+  /** Courier address, or a note that the customer is collecting. */
+  deliveryAddress?: string;
+  /** Delivery included in `amount`, in rand. */
+  deliveryFee?: number;
   userId?: string;
   /** PayFast's own payment id, recorded when the ITN confirms payment. */
   pfPaymentId?: string;
@@ -50,6 +54,8 @@ type OrderRow = {
   buyer_email: string | null;
   buyer_name: string | null;
   buyer_phone: string | null;
+  delivery_address: string | null;
+  delivery_cents: number;
   user_id: string | null;
   pf_payment_id: string | null;
   paid_at: string | null;
@@ -68,6 +74,8 @@ function fromRow(row: OrderRow): Order {
     buyerEmail: row.buyer_email ?? undefined,
     buyerName: row.buyer_name ?? undefined,
     buyerPhone: row.buyer_phone ?? undefined,
+    deliveryAddress: row.delivery_address ?? undefined,
+    deliveryFee: fromCents(row.delivery_cents ?? 0),
     userId: row.user_id ?? undefined,
     pfPaymentId: row.pf_payment_id ?? undefined,
     paidAt: row.paid_at ?? undefined,
@@ -94,6 +102,8 @@ class SupabaseOrderStore implements OrderStore {
         buyer_email: input.buyerEmail ?? null,
         buyer_name: input.buyerName ?? null,
         buyer_phone: input.buyerPhone ?? null,
+        delivery_address: input.deliveryAddress ?? null,
+        delivery_cents: toCents(input.deliveryFee ?? 0),
         user_id: input.userId ?? null,
       },
     });

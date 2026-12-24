@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { categories, products, CategoryId } from "@/lib/products";
+import { GlassPill } from "@/components/GlassPill";
 import { ProductCard } from "@/components/ProductCard";
 
 export function ShopGrid({
@@ -16,30 +17,17 @@ export function ShopGrid({
 
   return (
     <>
-      <div
-        style={{
-          display: "flex",
-          gap: "0.5rem",
-          flexWrap: "wrap",
-          marginBottom: "2.5rem",
-        }}
-      >
+      <div className="glass glass-tabs shop-tabs" role="group" aria-label="Filter by category">
+        <GlassPill activeKey={active} />
         {categories.map((c) => (
           <button
             key={c.id}
-            onClick={() => setActive(c.id)}
-            aria-pressed={active === c.id}
-            style={{
-              padding: "0.5rem 1.1rem",
-              fontSize: "0.72rem",
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              cursor: "pointer",
-              borderRadius: "999px",
-              background: active === c.id ? "var(--accent)" : "transparent",
-              color: active === c.id ? "var(--accent-fg)" : "var(--fg-muted)",
-              border: `1px solid ${active === c.id ? "var(--accent)" : "var(--line)"}`,
+            className={`glass-tabs__tab${active === c.id ? " is-active" : ""}`}
+            onClick={(e) => {
+              setActive(c.id);
+              e.currentTarget.scrollIntoView({ block: "nearest", inline: "center" });
             }}
+            aria-pressed={active === c.id}
           >
             {c.label}
           </button>

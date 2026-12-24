@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ClearOrderedCart } from "@/components/ClearOrderedCart";
 import { PageHeader, Container } from "@/components/Section";
 import { site, whatsappLink } from "@/lib/site";
 
@@ -19,6 +20,7 @@ export default async function OrderConfirmedPage({
 
   return (
     <>
+      {ref && <ClearOrderedCart orderRef={ref} />}
       <PageHeader
         eyebrow="Thank you"
         title="Order received"
@@ -36,7 +38,7 @@ export default async function OrderConfirmedPage({
           <ol style={{ color: "var(--fg-muted)", paddingLeft: "1.2rem", lineHeight: 1.9 }}>
             <li>We confirm your payment has cleared — usually within minutes.</li>
             <li>We make your piece. That takes 2–3 working days.</li>
-            <li>We ship it, and send you the tracking number on WhatsApp.</li>
+            <li>We ship it and send you the tracking number on WhatsApp, or tell you it&apos;s ready to collect.</li>
           </ol>
           <p style={{ color: "var(--fg-muted)", fontSize: "0.9rem" }}>
             If anything looks wrong, message us with your reference and we&apos;ll sort it out.

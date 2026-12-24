@@ -49,7 +49,7 @@ export const faqs: FaqSection[] = [
     items: [
       {
         q: "How do I place an order?",
-        a: "Pick your piece, colour and size, then tap Order. That opens WhatsApp with your selection already written out — send it and we will confirm availability, total and delivery with you directly.",
+        a: "Pick your piece, colour and size, then tap Add to cart. From the cart you can send the whole order on WhatsApp, already written out, and we will confirm availability, total and delivery with you directly. When online payment is available for your order, the cart shows that too.",
       },
       {
         q: "What payment methods do you accept?",

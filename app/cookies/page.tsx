@@ -26,7 +26,7 @@ export default function CookiesPage() {
 
           <h2>What is stored on your device</h2>
           <p>
-            Three things are saved in your own browser&apos;s local storage. They stay on your
+            Four things are saved in your own browser&apos;s local storage. They stay on your
             device, are never transmitted to us, and are not used to identify or track you:
           </p>
           <table>
@@ -46,14 +46,18 @@ export default function CookiesPage() {
                 <td>So saved pieces are still there when you come back</td>
               </tr>
               <tr>
+                <td>Your cart</td>
+                <td>So your pieces are still there until you order them</td>
+              </tr>
+              <tr>
                 <td>Whether you joined the mailing list</td>
                 <td>So we stop asking you to join something you already joined</td>
               </tr>
             </tbody>
           </table>
           <p>
-            Clearing your browser&apos;s site data for this domain removes all three. Your wishlist
-            will be emptied if you do.
+            Clearing your browser&apos;s site data for this domain removes all four. Your wishlist
+            and cart will be emptied if you do.
           </p>
 
           <h2>Requests to other companies</h2>

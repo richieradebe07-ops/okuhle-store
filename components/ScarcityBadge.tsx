@@ -47,6 +47,7 @@ export function ScarcityBadge({
         textTransform: "uppercase",
         padding: "0.35rem 0.65rem",
         border: "1px solid var(--accent)",
+        borderRadius: "999px",
       }}
     >
       {label}

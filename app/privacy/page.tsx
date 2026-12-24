@@ -167,9 +167,9 @@ export default function PrivacyPage() {
 
           <h2>Cookies and what this site stores</h2>
           <p>
-            This site sets no cookies and runs no advertising trackers. It stores three things in
+            This site sets no cookies and runs no advertising trackers. It stores four things in
             your own browser, which are never sent to us: your light/dark preference, your wishlist,
-            and whether you&apos;ve joined the mailing list. See the{" "}
+            your cart, and whether you&apos;ve joined the mailing list. See the{" "}
             <a href="/cookies">Cookie Policy</a> for detail.
           </p>
 

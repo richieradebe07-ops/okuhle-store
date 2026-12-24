@@ -52,8 +52,9 @@ export default function OrderPage() {
 
       <Section title="Start an order" background="var(--bg-sunken)">
         <p style={{ color: "var(--fg-muted)", maxWidth: "36rem" }}>
-          Pick your piece in the shop and tap Order — that opens WhatsApp with your colour and size
-          already filled in. Or message us directly and we will help you choose.
+          Add your pieces to the cart, then send the whole order from there — WhatsApp opens with
+          every colour, size and price already filled in. Or message us directly and we will help
+          you choose.
         </p>
         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1.75rem" }}>
           <Link className="btn" href="/shop">

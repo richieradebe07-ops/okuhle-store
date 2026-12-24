@@ -85,8 +85,12 @@ export async function POST(request: Request) {
         // that is a support problem, not a payment problem.
         const paidOrder = (await orderStore().get(orderId)) ?? order;
         const buyer = {
-          name: [data.name_first, data.name_last].filter(Boolean).join(" ") || undefined,
-          phone: data.cell_number || undefined,
+          name:
+            paidOrder.buyerName ||
+            [data.name_first, data.name_last].filter(Boolean).join(" ") ||
+            undefined,
+          phone: paidOrder.buyerPhone || data.cell_number || undefined,
+          address: paidOrder.deliveryAddress,
         };
 
         const [confirmation, alert] = await Promise.allSettled([

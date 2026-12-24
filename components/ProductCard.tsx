@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Product, savings } from "@/lib/products";
 import { formatRand, site, whatsappLink } from "@/lib/site";
 import { layBy, layByMonthly } from "@/lib/loyalty";
+import { AddToCart } from "./AddToCart";
 import { BuyNow } from "./BuyNow";
 import { useWishlist } from "./WishlistProvider";
 import { Emblem } from "./Logo";
@@ -27,7 +28,9 @@ export function ProductCard({
   checkoutEnabled?: boolean;
 }) {
   const [color, setColor] = useState(product.colors[0]);
-  const [size, setSize] = useState<string | null>(null);
+  const [size, setSize] = useState<string | null>(
+    product.sizes.length === 1 ? product.sizes[0] : null
+  );
   const [angleIndex, setAngleIndex] = useState(0);
   const { has, toggle } = useWishlist();
   const saved = savings(product);
@@ -114,6 +117,7 @@ Is this available?`;
                 textTransform: "uppercase",
                 padding: "0.3rem 0.6rem",
                 border: "1px solid var(--accent)",
+                borderRadius: "999px",
               }}
             >
               Save {formatRand(saved)}
@@ -157,6 +161,7 @@ Is this available?`;
                 position: "relative",
                 width: "2.6rem",
                 height: "2.6rem",
+                borderRadius: "10px",
                 overflow: "hidden",
                 padding: 0,
                 cursor: "pointer",
@@ -255,8 +260,10 @@ Is this available?`;
                 onClick={() => setSize(s)}
                 aria-pressed={s === size}
                 style={{
-                  minWidth: "2.6rem",
-                  padding: "0.45rem 0.6rem",
+                  minWidth: "2.75rem",
+                  minHeight: "2.75rem",
+                  borderRadius: "999px",
+                  padding: "0.45rem 0.8rem",
                   fontSize: "0.78rem",
                   cursor: "pointer",
                   background: s === size ? "var(--accent)" : "transparent",
@@ -270,6 +277,8 @@ Is this available?`;
           </div>
         </div>
 
+        <AddToCart productId={product.id} colour={color.name} size={size} />
+
         <BuyNow
           productId={product.id}
           colour={color.name}
@@ -279,13 +288,13 @@ Is this available?`;
         />
 
         <a
-          className={checkoutEnabled ? "btn btn-ghost" : "btn"}
+          className="btn btn-ghost"
           href={whatsappLink(orderMessage)}
           target="_blank"
           rel="noopener noreferrer"
           style={{ width: "100%" }}
         >
-          {checkoutEnabled ? "Or order via WhatsApp" : "Order via WhatsApp"}
+          Order via WhatsApp
         </a>
       </div>
     </article>

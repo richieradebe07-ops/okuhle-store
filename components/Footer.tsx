@@ -5,10 +5,10 @@ import { Emblem } from "./Logo";
 export function Footer() {
   return (
     <footer
+      className="site-footer"
       style={{
         background: "var(--bg-sunken)",
         borderTop: "1px solid var(--line)",
-        padding: "4rem clamp(1rem, 4vw, 3rem) 2rem",
         marginTop: "4rem",
       }}
     >

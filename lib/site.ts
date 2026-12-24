@@ -15,6 +15,14 @@ export const site = {
     location: "Pietermaritzburg, KZN",
     address: "M70 Road, Mvundlweni, Pietermaritzburg",
   },
+  delivery: {
+    /**
+     * Flat courier rate in rand, or null while it is quoted per order.
+     * While this is null the cart only takes online payment for collections,
+     * because the terms promise the full amount before any payment is taken.
+     */
+    courierFee: null as number | null,
+  },
   socials: [
     { name: "Instagram", handle: "@ohy_okuhle", url: "https://instagram.com/ohy_okuhle" },
     { name: "TikTok", handle: "@ohy_okuhle1", url: "https://tiktok.com/@ohy_okuhle1" },
@@ -36,6 +44,7 @@ export const site = {
       { label: "Shipping", href: "/shipping" },
       { label: "Track an Order", href: "/track" },
       { label: "Wishlist", href: "/wishlist" },
+      { label: "Cart", href: "/cart" },
     ],
     legal: [
       { label: "Privacy Policy", href: "/privacy" },

@@ -21,8 +21,8 @@ export default function OrderCancelledPage() {
             message us — a person will answer.
           </p>
           <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1.5rem" }}>
-            <Link className="btn" href="/shop">
-              Back to the shop
+            <Link className="btn" href="/cart">
+              Back to your cart
             </Link>
             <a
               className="btn btn-ghost"

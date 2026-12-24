@@ -45,7 +45,7 @@ export function FormShell({
           </p>
         )}
 
-        <div style={{ marginTop: "2rem" }}>{children}</div>
+        <div className="glass form-card">{children}</div>
 
         {footer && (
           <div

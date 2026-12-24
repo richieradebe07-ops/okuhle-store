@@ -3,6 +3,8 @@ import Image from "next/image";
 import { Container, Section } from "@/components/Section";
 import { ProductCard } from "@/components/ProductCard";
 import { EmailSignup } from "@/components/EmailSignup";
+import { HeroPanels } from "@/components/HeroPanels";
+import { Icon, type IconName } from "@/components/Icons";
 import { PrimaryCta } from "@/components/PrimaryCta";
 import { PetalLayer } from "@/components/PetalLayer";
 import { BrandStatement } from "@/components/BrandStatement";
@@ -10,6 +12,14 @@ import { products } from "@/lib/products";
 import { communityShots } from "@/lib/community";
 import { site } from "@/lib/site";
 import { layBy } from "@/lib/loyalty";
+
+const rail: { href: string; label: string; icon: IconName }[] = [
+  { href: "#story", label: "Our story", icon: "story" },
+  { href: "#collection", label: "The collection", icon: "shop" },
+  { href: "#lay-by", label: "Lay-by", icon: "calendar" },
+  { href: "#community", label: "The community", icon: "people" },
+  { href: "#join", label: "Join the list", icon: "mail" },
+];
 
 export default function Home() {
   const featured = products.slice(0, 3);
@@ -25,6 +35,7 @@ export default function Home() {
           it); only the already-painted image then drifts slightly on
           scroll, which never delays anything becoming visible or clickable. */}
       <section
+        className="on-photo"
         style={{
           // The header above this isn't overlaid on the hero (unlike the
           // references) — it's a normal, sticky-but-in-flow nav bar, so the
@@ -55,11 +66,9 @@ export default function Home() {
         <Container
           style={{
             position: "relative",
-            // Extra bottom padding clears components/StickyBar.tsx, the
-            // fixed bottom action bar present on every page — without it,
-            // a hero this tall puts the CTA directly underneath that bar
-            // instead of just above it.
-            padding: "clamp(6rem, 14vw, 10rem) clamp(1rem, 4vw, 3rem) calc(clamp(2.5rem, 6vw, 4rem) + 4.5rem)",
+            // Extra bottom padding clears the floating action pill and the
+            // phone dock, which sit over the bottom of every page.
+            padding: "clamp(3.5rem, 7vw, 6rem) clamp(1rem, 4vw, 3rem) 6.5rem",
             width: "100%",
           }}
         >
@@ -69,7 +78,7 @@ export default function Home() {
           <h1
             className="display-huge"
             style={{
-              fontSize: "clamp(3.2rem, 11vw, 8.5rem)",
+              fontSize: "clamp(3.2rem, min(11vw, 15svh), 8.5rem)",
               margin: "1rem 0 0",
               color: "#f5ede0",
               textShadow: "0 2px 24px rgba(11,11,12,0.35)",
@@ -102,13 +111,26 @@ export default function Home() {
             showSupport
             secondary={{ label: "or browse the collection", href: "/shop" }}
           />
+          <HeroPanels featured={featured} />
         </Container>
+
+        <nav className="glass side-rail" aria-label="On this page">
+          {rail.map((r) => (
+            <a key={r.href} href={r.href} aria-label={r.label}>
+              <Icon name={r.icon} />
+              <span className="side-rail__tip" aria-hidden="true">
+                {r.label}
+              </span>
+            </a>
+          ))}
+        </nav>
       </section>
 
       <BrandStatement />
 
       {/* Story */}
       <Section
+        id="story"
         eyebrow="Our story"
         title="Born in Pietermaritzburg. Made to mean something."
         lead="OKUHLE started in 2026 out of Mvundlweni, Pietermaritzburg — built on one idea: clothing should carry meaning as well as style. Every hoodie, tee and sweater carries the OKUHLE emblem, a mark of quality and identity worn by a growing community across KwaZulu-Natal."
@@ -149,6 +171,7 @@ export default function Home() {
 
       {/* Featured products */}
       <Section
+        id="collection"
         eyebrow="The collection"
         title="Made to order, made for you"
         lead="Pick your colour and size — we confirm sizing and availability with you on WhatsApp before anything is made."
@@ -174,6 +197,7 @@ export default function Home() {
 
       {/* Lay-by */}
       <Section
+        id="lay-by"
         eyebrow="Easy payment"
         title={`Pay over ${layBy.months} months`}
         lead="No interest, no admin fee, no credit check. Arranged with you directly on WhatsApp."
@@ -207,6 +231,7 @@ export default function Home() {
 
       {/* Community — real customers, sent in rather than shot in studio. */}
       <Section
+        id="community"
         eyebrow="The community"
         title="Worn in the wild"
         lead="Follow along and see OKUHLE out in KwaZulu-Natal — tag us and get featured."
@@ -239,6 +264,7 @@ export default function Home() {
                   aspectRatio: "1 / 1",
                   background: "#ffffff",
                   border: "1px solid var(--line)",
+                  borderRadius: "20px",
                   overflow: "hidden",
                 }}
               >

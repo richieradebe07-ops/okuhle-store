@@ -43,10 +43,9 @@ footer link to withdraw as easily as it was given.
 
 ### One honest caveat
 
-Fonts load from Google Fonts, so a visitor's browser makes a request to Google and
-Google sees their IP. **No cookie is set**, so this does not trigger consent — but it
-is a third-party request and is disclosed in the cookie policy. Self-hosting the two
-font families would remove it entirely. Recommended, not urgent.
+Resolved 2026-12-24: fonts used to load from Google Fonts, which showed Google each visitor's IP.
+They are now downloaded at build time and served from the site itself (`next/font` in
+`app/layout.tsx`).
 
 ---
 

@@ -27,7 +27,7 @@ export function HeroPanels({ featured }: { featured: Product[] }) {
         <div className="hero-panel__feature" aria-live="polite">
           {image && (
             <span className="hero-panel__thumb">
-              <Image src={image} alt="" fill sizes="88px" style={{ objectFit: "cover" }} />
+              <Image src={image} alt="" fill sizes="88px" style={{ objectFit: "contain" }} />
             </span>
           )}
           <span>

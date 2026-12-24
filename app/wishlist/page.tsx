@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { PageHeader, Container } from "@/components/Section";
-import { ProductCard } from "@/components/ProductCard";
+import { ProductTile } from "@/components/ProductTile";
 import { useWishlist } from "@/components/WishlistProvider";
 import { products } from "@/lib/products";
 import { site, whatsappLink } from "@/lib/site";
@@ -35,15 +35,9 @@ export default function WishlistPage() {
           </div>
         ) : (
           <>
-            <div
-              style={{
-                display: "grid",
-                gap: "1.5rem",
-                gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-              }}
-            >
+            <div className="tile-grid">
               {saved.map((p) => (
-                <ProductCard key={p.id} product={p} />
+                <ProductTile key={p.id} product={p} />
               ))}
             </div>
             <a

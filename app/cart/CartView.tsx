@@ -91,7 +91,7 @@ export function CartView({ checkoutEnabled }: { checkoutEnabled: boolean }) {
           return (
             <li key={key} className="card cart-line">
               <span className="cart-line__thumb">
-                {image && <Image src={image} alt="" fill sizes="96px" style={{ objectFit: "cover" }} />}
+                {image && <Image src={image} alt="" fill sizes="96px" style={{ objectFit: "contain" }} />}
               </span>
               <div className="cart-line__info">
                 <Link href={`/shop/${l.productId}`} className="cart-line__name">

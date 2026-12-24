@@ -33,6 +33,7 @@ export const site = {
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Shop", href: "/shop" },
+    { label: "Build a fit", href: "/fit" },
     { label: "FAQ", href: "/faq" },
     { label: "Order", href: "/order" },
   ],
@@ -40,6 +41,7 @@ export const site = {
     explore: [
       { label: "Our Story", href: "/about" },
       { label: "Shop", href: "/shop" },
+      { label: "Build a Fit", href: "/fit" },
       { label: "FAQ", href: "/faq" },
       { label: "Shipping", href: "/shipping" },
       { label: "Track an Order", href: "/track" },

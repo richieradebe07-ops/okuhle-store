@@ -1,12 +1,9 @@
 /**
  * Real people wearing real OKUHLE, sent in rather than shot in studio.
  *
- * Kept separate from `lookbook()` in lib/products.ts on purpose: that
- * function is strictly one entry per photographed, purchasable colourway and
- * links straight to `/shop/<id>`. These shots are candid and not all of them
- * show a piece that is currently in the catalogue — linking one to the wrong
- * product page would be worse than not linking it at all, so these render
- * without a `href`.
+ * These shots are candid and not all of them show a piece that is currently in
+ * the catalogue, so they never link to a product. `wornBy` below lists the few
+ * that clearly show a type of piece the shop sells.
  */
 export type CommunityShot = {
   src: string;
@@ -131,3 +128,50 @@ export const communityShots: CommunityShot[] = [
     alt: "A young OKUHLE fan in the yellow long-sleeve and bucket hat",
   },
 ];
+
+const pick = (...files: string[]) =>
+  files
+    .map((file) => communityShots.find((s) => s.src.endsWith(`/${file}`)))
+    .filter((shot): shot is CommunityShot => Boolean(shot));
+
+/** The home page row. */
+export const communityHighlights = pick(
+  "woman-white-emblem-tee-outdoors.jpg",
+  "man-black-polo-shorts-parking-lot.jpg",
+  "toddler-yellow-longsleeve-bucket-hat-hallway.jpg",
+  "terminator-tee-front.jpg",
+  "gold-emblem-tee-brick-wall-front.jpg",
+  "at-the-beach.jpg",
+  "grey-emblem-tee-outdoor-jacket.jpg",
+  "pink-tee-storefront.jpg",
+  "okuhle-polo-pavilion-westville.jpg",
+  "woman-black-shorts-seaside-street.jpg"
+);
+
+/**
+ * Photos that clearly show a type of piece the shop sells. The exact colour or
+ * print may not be in the current range, and the product page says so.
+ */
+const wornPhotos: Record<string, CommunityShot[]> = {
+  "golf-tee": pick(
+    "man-black-polo-shorts-parking-lot.jpg",
+    "okuhle-polo-pavilion-westville.jpg",
+    "okuhle-polo-pavilion-westville-2.jpg"
+  ),
+  "t-shirt": pick(
+    "woman-white-emblem-tee-outdoors.jpg",
+    "gold-emblem-tee-brick-wall-front.jpg",
+    "terminator-tee-front.jpg",
+    "gold-emblem-tee-hillside-front.jpg",
+    "grey-emblem-tee-outdoor-jacket.jpg",
+    "pink-tee-storefront.jpg"
+  ),
+  shorts: pick(
+    "woman-grey-shorts-emblem-hedge.jpg",
+    "okuhle-shorts-hedge.jpg",
+    "at-the-beach.jpg",
+    "woman-black-shorts-seaside-street.jpg"
+  ),
+};
+
+export const wornBy = (productId: string) => wornPhotos[productId] ?? [];

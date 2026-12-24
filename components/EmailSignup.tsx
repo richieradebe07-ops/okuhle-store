@@ -46,7 +46,7 @@ export function EmailSignup() {
   if (state === "done") {
     return (
       <div style={{ maxWidth: "30rem" }}>
-        <p style={{ color: "var(--accent)", margin: 0 }}>{message}</p>
+        <p style={{ color: "var(--accent-text)", margin: 0 }}>{message}</p>
       </div>
     );
   }

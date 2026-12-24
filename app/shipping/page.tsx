@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader, Section } from "@/components/Section";
 import { formatRand, site } from "@/lib/site";
+import { daysLabel, deliveryZones, production } from "@/lib/delivery";
 import { products } from "@/lib/products";
 import { layByMonthly } from "@/lib/loyalty";
 
@@ -9,12 +10,6 @@ export const metadata: Metadata = {
   description:
     "Delivery timelines across South Africa, courier costs, local collection in Pietermaritzburg, and how lay-by works.",
 };
-
-const rows = [
-  ["Pietermaritzburg & Durban", "1–2 working days"],
-  ["Gauteng & other metros", "2–4 working days"],
-  ["Outlying areas & farms", "3–7 working days"],
-];
 
 export default function ShippingPage() {
   return (
@@ -27,7 +22,7 @@ export default function ShippingPage() {
 
       <Section title="Production time">
         <p style={{ color: "var(--fg-muted)", maxWidth: "38rem" }}>
-          We make your piece after you order it. Allow <strong>2–3 working days</strong> for
+          We make your piece after you order it. Allow <strong>{daysLabel(production)}</strong> for
           production before your parcel is handed to the courier. Bulk and custom orders may take a
           little longer — we will tell you upfront, not after.
         </p>
@@ -37,11 +32,11 @@ export default function ShippingPage() {
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", maxWidth: "38rem", borderCollapse: "collapse" }}>
             <tbody>
-              {rows.map(([area, time]) => (
-                <tr key={area} style={{ borderBottom: "1px solid var(--line)" }}>
-                  <td style={{ padding: "0.9rem 0" }}>{area}</td>
-                  <td style={{ padding: "0.9rem 0", color: "var(--accent)", textAlign: "right" }}>
-                    {time}
+              {deliveryZones.map((zone) => (
+                <tr key={zone.id} style={{ borderBottom: "1px solid var(--line)" }}>
+                  <td style={{ padding: "0.9rem 0" }}>{zone.label}</td>
+                  <td style={{ padding: "0.9rem 0", color: "var(--accent-text)", textAlign: "right" }}>
+                    {daysLabel(zone)}
                   </td>
                 </tr>
               ))}
@@ -74,7 +69,7 @@ export default function ShippingPage() {
                 <span style={{ color: "var(--fg)" }}>{p.name}</span>
                 <span>
                   {formatRand(p.price)} —{" "}
-                  <strong style={{ color: "var(--accent)" }}>
+                  <strong style={{ color: "var(--accent-text)" }}>
                     {formatRand(layByMonthly(p.price))}/month
                   </strong>
                 </span>

@@ -77,7 +77,7 @@ export function TrackForm() {
               href={whatsappLink(`Hi ${site.name}, I'm asking about order ${found.id}.`)}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: "var(--accent)" }}
+              style={{ color: "var(--accent-text)" }}
             >
               Ask us about it on WhatsApp
             </a>

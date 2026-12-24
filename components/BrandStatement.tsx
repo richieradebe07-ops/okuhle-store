@@ -19,13 +19,13 @@ export function BrandStatement() {
     <section
       style={{
         position: "relative",
-        height: "100vh",
-        minHeight: "32rem",
-        maxHeight: "48rem",
+        height: "70vh",
+        minHeight: "26rem",
+        maxHeight: "38rem",
         overflow: "hidden",
       }}
     >
-      <div className="statement-pin" style={{ height: "100vh", maxHeight: "48rem" }}>
+      <div className="statement-pin" style={{ height: "100%" }}>
         <div
           className="statement-bg"
           style={{ position: "absolute", inset: 0, transform: "scale(1.15)" }}

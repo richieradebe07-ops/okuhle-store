@@ -38,7 +38,7 @@ export const legal = {
   /** Bump when the text materially changes, so consent can be tied to a version. */
   privacyVersion: "2026-09-11",
   termsVersion: "2026-09-11",
-  cookieVersion: "2026-09-11",
+  cookieVersion: "2026-12-24",
 
   /** Where a data subject complains if we don't resolve it. */
   regulator: {

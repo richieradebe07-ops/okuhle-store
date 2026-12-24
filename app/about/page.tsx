@@ -53,7 +53,7 @@ export default function AboutPage() {
               className="card"
               style={{ padding: "1.25rem 1.5rem", display: "flex", gap: "1.25rem" }}
             >
-              <span className="display" style={{ color: "var(--accent)", fontSize: "1.5rem" }}>
+              <span className="display" style={{ color: "var(--accent-text)", fontSize: "1.5rem" }}>
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span>

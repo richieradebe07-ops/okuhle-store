@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
-import { addItem, countPieces, lineKey, readLines, type CartItem } from "./cart";
+import {
+  addItem, countPieces, lineKey, MAX_LINES, MAX_QTY, readLines, type CartItem,
+} from "./cart";
 import { getProduct } from "./products";
 
 /**
@@ -55,7 +57,23 @@ function subscribe(listener: () => void) {
 }
 
 export const cart = {
-  add: (item: CartItem) => save(addItem(snapshot(), item)),
+  /**
+   * Adds every piece or none of them. Returns what went wrong in the
+   * customer's words, or null once they are all in.
+   */
+  add(...pieces: CartItem[]): string | null {
+    let next = snapshot();
+    for (const piece of pieces) {
+      const existing = next.find((i) => lineKey(i) === lineKey(piece));
+      if (existing && existing.qty + piece.qty > MAX_QTY) {
+        return `That's the most we take per piece online (${MAX_QTY}).`;
+      }
+      if (!existing && next.length >= MAX_LINES) return "Your cart is full.";
+      next = addItem(next, piece);
+    }
+    save(next);
+    return null;
+  },
   setQty: (key: string, qty: number) =>
     save(snapshot().map((i) => (lineKey(i) === key ? { ...i, qty } : i))),
   remove: (key: string) => save(snapshot().filter((i) => lineKey(i) !== key)),
@@ -86,3 +104,19 @@ export function useCart() {
   const lines = useMemo(() => readLines(current, getProduct), [current]);
   return { items: current, lines, count: countPieces(current), ready };
 }
+
+/** The slide-out cart. Anything that adds a piece can open it. */
+let drawerOpen = false;
+const drawerListeners = new Set<() => void>();
+export function setCartDrawer(open: boolean) {
+  drawerOpen = open;
+  drawerListeners.forEach((l) => l());
+}
+function subscribeDrawer(listener: () => void) {
+  drawerListeners.add(listener);
+  return () => {
+    drawerListeners.delete(listener);
+  };
+}
+export const useCartDrawer = () =>
+  useSyncExternalStore(subscribeDrawer, () => drawerOpen, () => false);

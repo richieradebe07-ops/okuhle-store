@@ -5,10 +5,17 @@ import type { CategoryId } from "@/lib/products";
 /**
  * Expandable size guide, right next to the size selector. Uses a native
  * <details> rather than client-side state — no JS needed to open it, and it
- * works the same in a server-rendered product page as inside the (client)
- * ProductCard.
+ * works the same everywhere the size buttons appear.
  */
-export function SizeGuide({ category, productName }: { category: CategoryId; productName: string }) {
+export function SizeGuide({
+  category,
+  productName,
+  fit,
+}: {
+  category: CategoryId;
+  productName: string;
+  fit: string;
+}) {
   const guide = sizeGuideFor(category);
 
   return (
@@ -19,11 +26,11 @@ export function SizeGuide({ category, productName }: { category: CategoryId; pro
           fontSize: "0.76rem",
           letterSpacing: "0.1em",
           textTransform: "uppercase",
-          color: "var(--accent)",
+          color: "var(--accent-text)",
           listStyle: "none",
         }}
       >
-        Size guide
+        {guide ? "Size guide" : "Which size am I?"}
       </summary>
 
       <div style={{ marginTop: "0.75rem" }}>
@@ -59,16 +66,16 @@ export function SizeGuide({ category, productName }: { category: CategoryId; pro
           </>
         ) : (
           <p style={{ color: "var(--fg-muted)", fontSize: "0.85rem", margin: 0 }}>
-            Size guide coming soon —{" "}
+            {fit} Between two sizes? Go up one. Still unsure,{" "}
             <a
               href={whatsappLink(
                 `Hi ${site.name}! Can you help me confirm fit for the ${productName}? My measurements are: `
               )}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: "var(--accent)" }}
+              style={{ color: "var(--accent-text)" }}
             >
-              DM us your measurements
+              send us your measurements
             </a>{" "}
             and we&apos;ll confirm fit before anything is made.
           </p>

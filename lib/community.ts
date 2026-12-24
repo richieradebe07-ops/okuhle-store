@@ -138,7 +138,6 @@ const pick = (...files: string[]) =>
 export const communityHighlights = pick(
   "woman-white-emblem-tee-outdoors.jpg",
   "man-black-polo-shorts-parking-lot.jpg",
-  "toddler-yellow-longsleeve-bucket-hat-hallway.jpg",
   "terminator-tee-front.jpg",
   "gold-emblem-tee-brick-wall-front.jpg",
   "at-the-beach.jpg",

@@ -43,11 +43,11 @@ export default function Home() {
 
       {/* Hero. The campaign photo is portrait, so it fills a phone screen and
           sits to the right on wide ones, where stretching it across the page
-          would blur it and put the headline over her face. */}
+          would blur it and put the headline over his face. */}
       <section className="on-photo hero">
         <div className="hero-media">
           <Image
-            src="/gallery/community/gold-emblem-tee-hillside-front.jpg"
+            src="/gallery/community/toddler-yellow-longsleeve-bucket-hat-hallway.jpg"
             alt=""
             aria-hidden="true"
             fill

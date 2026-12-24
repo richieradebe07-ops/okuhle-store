@@ -58,14 +58,14 @@ summary:focus-visible,
   color: var(--fg);
 }
 .hero-media { position: absolute; inset: 0 0 auto; height: 31rem; }
-.hero-media img { object-fit: cover; object-position: 50% 78%; }
+.hero-media img { object-fit: cover; object-position: 50% 30%; }
 .hero-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(11, 11, 12, 0) 45%, rgba(11, 11, 12, 0.7) 75%, #0b0b0c 100%);
 }
 .hero > div:not(.hero-media) { padding-block: 19.5rem 6.5rem !important; }
-/* On a phone this line would sit across the emblem on her shirt. */
+/* On a phone this line would sit across the emblem on his shirt. */
 @media (max-width: 639px) { .hero .eyebrow { display: none; } }
 .hero .display-huge {
   margin: 0.9rem 0 0;
@@ -87,6 +87,9 @@ summary:focus-visible,
   .hero .display-huge { font-size: clamp(3.8rem, min(6.9vw, 13.5svh), 7.5rem); }
   .hero .hero-panels { margin-top: clamp(2rem, 6svh, 4.5rem); }
 }
+
+/* Keeps the text clear of his face where the photo sits closest to it. */
+@media (min-width: 640px) and (max-width: 1039px) { .hero__lead { max-width: 21rem; } }
 
 /* Product tiles */
 .tile-grid {

@@ -115,7 +115,7 @@ export function Notice({
   children: React.ReactNode;
 }) {
   const colour =
-    tone === "error" ? "#c0392b" : tone === "success" ? "var(--accent)" : "var(--fg-muted)";
+    tone === "error" ? "#c0392b" : tone === "success" ? "var(--accent-text)" : "var(--fg-muted)";
   return (
     <p
       role={tone === "error" ? "alert" : "status"}

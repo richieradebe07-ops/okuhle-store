@@ -117,7 +117,7 @@ const columnTitle: React.CSSProperties = {
   fontSize: "0.72rem",
   letterSpacing: "0.2em",
   textTransform: "uppercase",
-  color: "var(--accent)",
+  color: "var(--accent-text)",
   marginBottom: "1rem",
 };
 

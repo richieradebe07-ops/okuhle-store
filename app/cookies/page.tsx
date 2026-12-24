@@ -62,9 +62,7 @@ export default function CookiesPage() {
 
           <h2>Requests to other companies</h2>
           <p>
-            Page fonts are loaded from Google Fonts, which means your browser makes a request to
-            Google and Google sees your IP address. No cookie is set by this. We are looking at
-            self-hosting the fonts to remove that request entirely.
+            Loading a page makes no requests to other companies. Our fonts are served from this site.
           </p>
           <p>
             Our social links are ordinary links. Nothing from Instagram, TikTok, Facebook or YouTube

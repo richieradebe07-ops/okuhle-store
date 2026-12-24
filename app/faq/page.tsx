@@ -29,7 +29,7 @@ export default function FaqPage() {
                   fontFamily: "var(--font-body)",
                   letterSpacing: "0.2em",
                   textTransform: "uppercase",
-                  color: "var(--accent)",
+                  color: "var(--accent-text)",
                   marginBottom: "0.5rem",
                 }}
               >

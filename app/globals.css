@@ -20,6 +20,8 @@
   --fg-muted: #6b6257;
   --line: rgba(11, 11, 12, 0.12);
   --accent: var(--gold);
+  /* Gold dark enough to read as small text on cream. */
+  --accent-text: #7f5716;
   --accent-fg: #0b0b0c;
 }
 
@@ -31,6 +33,7 @@
   --fg-muted: #a99e8e;
   --line: rgba(243, 236, 225, 0.14);
   --accent: var(--gold-bright);
+  --accent-text: var(--gold-bright);
   --accent-fg: #0b0b0c;
 }
 
@@ -43,8 +46,8 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
-  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-poppins), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 * {
@@ -94,7 +97,7 @@ h3,
   font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -141,7 +144,7 @@ h3,
 
 .btn-ghost:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 1;
 }
 
@@ -313,49 +316,6 @@ a:focus-visible {
   opacity: 0.08;
 }
 
-/* --- Hero: full-bleed media with a legibility scrim and a slow parallax
-   drift on scroll. The scrim is a gradient, not a flat tint, so the image
-   still reads as a photo rather than a colour wash. */
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(11, 11, 12, 0.15) 0%,
-    rgba(11, 11, 12, 0.55) 70%,
-    rgba(11, 11, 12, 0.75) 100%
-  );
-}
-
-.hero-media {
-  will-change: transform;
-}
-
-@supports (animation-timeline: scroll()) {
-  .hero-media {
-    animation-name: hero-parallax;
-    animation-timing-function: linear;
-    animation-duration: auto;
-    animation-range: entry 0% cover 60%;
-    animation-timeline: scroll(root);
-    animation-fill-mode: both;
-  }
-  @keyframes hero-parallax {
-    from {
-      transform: translate3d(0, 0, 0) scale(1.06);
-    }
-    to {
-      transform: translate3d(0, 6%, 0) scale(1.06);
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-media {
-    animation: none !important;
-    transform: none !important;
-  }
-}
 
 /* --- The one pinned/parallax moment on the homepage (components/BrandStatement.tsx).
    position: sticky does the pinning everywhere it's supported (effectively
@@ -395,42 +355,6 @@ a:focus-visible {
   }
 }
 
-/* --- Product cards: lift on hover/focus, image eases in slightly. :focus-within
-   covers keyboard users; touch devices don't get :hover at all (there's no
-   hover state to fake on a screen that's never been hovered), which is the
-   normal, accepted web convention — every control on this card is already
-   fully operable by tap regardless. */
-.product-card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.product-card:hover,
-.product-card:focus-within {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 32px -16px rgba(11, 11, 12, 0.25);
-}
-[data-theme="dark"] .product-card:hover,
-[data-theme="dark"] .product-card:focus-within {
-  box-shadow: 0 18px 32px -16px rgba(0, 0, 0, 0.6);
-}
-
-.product-card-media img {
-  transition: transform 0.4s ease;
-}
-.product-card:hover .product-card-media img,
-.product-card:focus-within .product-card-media img {
-  transform: scale(1.04);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .product-card,
-  .product-card-media img {
-    transition: none !important;
-  }
-  .product-card:hover,
-  .product-card:focus-within {
-    transform: none;
-  }
-}
 
 /* --- Scarcity/status badge chip, overlaid on the product image. Entrance
    plays once on mount; only ever rendered when scarcityLabel() has real
@@ -454,36 +378,6 @@ a:focus-visible {
   }
 }
 
-/* --- Image loading shimmer, gold-tinted. Toggled off (.is-loaded) once the
-   underlying <img> actually fires onLoad — see ProductCard.tsx. */
-.img-shimmer {
-  background: linear-gradient(
-    100deg,
-    var(--bg-sunken) 30%,
-    var(--bg-raised) 50%,
-    var(--bg-sunken) 70%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.6s ease-in-out infinite;
-}
-.img-shimmer.is-loaded {
-  animation: none;
-  background: none;
-}
-@keyframes shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .img-shimmer {
-    animation: none;
-    background: var(--bg-sunken);
-  }
-}
 
 /* --- Buttons get a touch more life on top of the opacity/translateY they
    already had — a small scale rather than anything that shifts layout. */
@@ -539,6 +433,7 @@ a:focus-visible {
 .on-photo {
   --fg: #f5ede0;
   --fg-muted: #e2d8c9;
+  --accent-text: var(--gold-bright);
   --line: rgba(255, 255, 255, 0.28);
 }
 
@@ -916,7 +811,6 @@ a:focus-visible {
 .btn { border-radius: 999px; }
 .btn-ghost { background: var(--glass-tint); }
 .card { border-radius: 26px; }
-.product-card { overflow: hidden; }
 .form-card { margin-top: 2rem; padding: clamp(1.25rem, 4vw, 2rem); border-radius: 26px; }
 input[type="email"],
 input[type="text"],

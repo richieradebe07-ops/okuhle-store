@@ -30,7 +30,7 @@ export function Accordion({ q, a }: { q: string; a: string }) {
         <span
           aria-hidden
           style={{
-            color: "var(--accent)",
+            color: "var(--accent-text)",
             fontSize: "1.2rem",
             transform: open ? "rotate(45deg)" : "none",
             transition: "transform 0.2s ease",

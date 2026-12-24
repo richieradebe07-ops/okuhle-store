@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/Section";
-import { ProductCard } from "@/components/ProductCard";
-import { getProduct, products } from "@/lib/products";
-import { formatRand, site, siteUrl, whatsappLink } from "@/lib/site";
-import { layBy, layByMonthly } from "@/lib/loyalty";
+import { ProductTile } from "@/components/ProductTile";
+import { ProductView, ProductViewFromUrl } from "@/components/ProductView";
+import { CommunityRail } from "@/components/CommunityRail";
+import { wornBy } from "@/lib/community";
+import { getProduct, goesWith, products } from "@/lib/products";
+import { site, siteUrl } from "@/lib/site";
 import { payfastConfigured } from "@/lib/payfast";
 
 export function generateStaticParams() {
@@ -20,7 +23,18 @@ export async function generateMetadata({
   const { id } = await params;
   const product = getProduct(id);
   if (!product) return { title: "Not found" };
-  return { title: product.name, description: product.description };
+  const image = product.colors.find((c) => c.image)?.image;
+  return {
+    title: product.name,
+    description: product.description,
+    openGraph: {
+      title: `${product.name} — ${site.name}`,
+      description: product.tagline ?? product.description,
+      url: `/shop/${product.id}`,
+      siteName: site.name,
+      ...(image ? { images: [{ url: image, alt: product.name }] } : {}),
+    },
+  };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
@@ -28,7 +42,8 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   const product = getProduct(id);
   if (!product) notFound();
 
-  const related = products.filter((p) => p.id !== product.id).slice(0, 3);
+  const worn = wornBy(product.id);
+  const view = { product, checkoutEnabled: payfastConfigured() };
 
   const base = siteUrl();
   const productImages = product.colors
@@ -61,108 +76,37 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
     <Container style={{ padding: "clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 3rem)" }}>
       {/* Static JSON built above from our own data, not user input. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Link
-        href="/shop"
-        style={{
-          color: "var(--fg-muted)",
-          textDecoration: "none",
-          fontSize: "0.78rem",
-          letterSpacing: "0.14em",
-          textTransform: "uppercase",
-        }}
-      >
-        ← Back to shop
-      </Link>
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <Link href="/shop">Shop</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{product.name}</span>
+      </nav>
 
-      <div
-        style={{
-          display: "grid",
-          gap: "clamp(2rem, 5vw, 3.5rem)",
-          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-          marginTop: "2rem",
-        }}
-      >
-        <ProductCard product={product} checkoutEnabled={payfastConfigured()} />
+      <Suspense fallback={<ProductView {...view} />}>
+        <ProductViewFromUrl {...view} />
+      </Suspense>
 
-        <div>
-          <h1 style={{ fontSize: "clamp(2rem, 5vw, 3rem)", margin: 0 }}>{product.name}</h1>
-          {product.tagline && (
-            <p style={{ color: "var(--accent)", margin: "0.5rem 0 0" }}>{product.tagline}</p>
-          )}
-          <p style={{ color: "var(--fg-muted)", marginTop: "1.25rem" }}>{product.description}</p>
+      {worn.length > 0 && (
+        <section className="product-row">
+          <h2>Worn in the wild</h2>
+          <p className="muted-small">
+            Photos from the community. Their colour or print may not be in the current range.
+          </p>
+          <CommunityRail shots={worn} label={`${product.name} worn by the community`} />
+        </section>
+      )}
 
-          <dl style={{ marginTop: "2rem", display: "grid", gap: "1.25rem" }}>
-            <Detail term="Fit" value={product.fit} />
-            <Detail term="Material" value={product.material} />
-            <Detail term="Care" value={product.care} />
-            {product.bulkOffer && <Detail term="Bulk pricing" value={product.bulkOffer} />}
-            <Detail
-              term="Lay-by"
-              value={`${formatRand(layByMonthly(product.price))} a month over ${layBy.months} months. ${layBy.note}`}
-            />
-          </dl>
-
-          {/* Sizing help sits next to the decision, not buried in the FAQ. */}
-          <div className="card" style={{ padding: "1.25rem", marginTop: "2rem" }}>
-            <p style={{ margin: 0, fontWeight: 500 }}>Not sure of your size?</p>
-            <p style={{ margin: "0.4rem 0 1rem", color: "var(--fg-muted)", fontSize: "0.9rem" }}>
-              {product.fit} Message us before you order and we&apos;ll talk it through.
-            </p>
-            <a
-              className="btn btn-ghost"
-              href={whatsappLink(
-                `Hi ${site.name}! I need help with sizing for the ${product.name}.`
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Ask about sizing
-            </a>
-          </div>
-
-          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1.5rem" }}>
-            <Link className="btn btn-ghost" href="/shipping#lay-by">
-              Shipping &amp; lay-by
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      <section style={{ marginTop: "clamp(3rem, 8vw, 5rem)" }}>
-        <p className="eyebrow">You may also like</p>
-        <div
-          style={{
-            display: "grid",
-            gap: "1.5rem",
-            gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-            marginTop: "1.75rem",
-          }}
-        >
-          {related.map((p) => (
-            <ProductCard key={p.id} product={p} checkoutEnabled={payfastConfigured()} />
+      <section className="product-row">
+        <h2>Wear it with</h2>
+        <div className="tile-grid">
+          {goesWith(product).map((p) => (
+            <ProductTile key={p.id} product={p} />
           ))}
         </div>
+        <Link className="btn btn-ghost" href="/fit" style={{ marginTop: "2rem" }}>
+          Build a full fit
+        </Link>
       </section>
     </Container>
-  );
-}
-
-function Detail({ term, value }: { term: string; value: string }) {
-  return (
-    <div>
-      <dt
-        style={{
-          fontSize: "0.68rem",
-          letterSpacing: "0.18em",
-          textTransform: "uppercase",
-          color: "var(--accent)",
-        }}
-      >
-        {term}
-      </dt>
-      <dd style={{ margin: "0.4rem 0 0", color: "var(--fg-muted)", fontSize: "0.92rem" }}>
-        {value}
-      </dd>
-    </div>
   );
 }

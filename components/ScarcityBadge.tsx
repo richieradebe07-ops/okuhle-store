@@ -14,7 +14,7 @@ export function ScarcityBadge({
   variant = "inline",
 }: {
   product: Product;
-  /** "overlay" renders the image-corner chip style. Positioning is the caller's job (see ProductCard). */
+  /** "overlay" renders the image-corner chip style. Positioning is the caller's job (see ProductTile). */
   variant?: "inline" | "overlay";
 }) {
   const label = scarcityLabel(product);
@@ -28,7 +28,7 @@ export function ScarcityBadge({
           fontSize: "0.72rem",
           letterSpacing: "0.08em",
           textTransform: "uppercase",
-          color: "var(--accent)",
+          color: "var(--accent-text)",
         }}
       >
         {label}

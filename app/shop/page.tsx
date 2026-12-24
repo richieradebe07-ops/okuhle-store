@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { PageHeader, Container } from "@/components/Section";
-import { ShopGrid } from "./ShopGrid";
-import { payfastConfigured } from "@/lib/payfast";
+import { ShopGrid, ShopGridFromUrl } from "./ShopGrid";
 
 export const metadata: Metadata = {
   title: "Shop",
@@ -15,10 +15,13 @@ export default function ShopPage() {
       <PageHeader
         eyebrow="The collection"
         title="Shop OKUHLE"
-        lead="Every piece is made to order. Pick a colour and size, and we'll confirm sizing and availability with you on WhatsApp before anything is made."
+        lead="Every piece is made to order. Pick a colour and size, and we'll confirm the details with you before anything is made."
       />
-      <Container style={{ padding: "3rem clamp(1rem, 4vw, 3rem)" }}>
-        <ShopGrid checkoutEnabled={payfastConfigured()} />
+      <Container style={{ padding: "2rem clamp(1rem, 4vw, 3rem) 4rem" }}>
+        {/* The page is static, so the full collection is in the HTML; filters from the link apply once it loads. */}
+        <Suspense fallback={<ShopGrid />}>
+          <ShopGridFromUrl />
+        </Suspense>
       </Container>
     </>
   );

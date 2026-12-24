@@ -31,7 +31,7 @@ export default async function OrderConfirmedPage({
           {ref && (
             <p style={{ margin: "0 0 1.25rem" }}>
               Your reference:{" "}
-              <strong style={{ color: "var(--accent)", letterSpacing: "0.05em" }}>{ref}</strong>
+              <strong style={{ color: "var(--accent-text)", letterSpacing: "0.05em" }}>{ref}</strong>
             </p>
           )}
           <h2 style={{ margin: 0, fontSize: "1.4rem" }}>What happens now</h2>

@@ -269,13 +269,24 @@ export function getProduct(id: string) {
   return products.find((p) => p.id === id);
 }
 
-/** Every photographed colourway, for lookbook grids. */
-export function lookbook() {
-  return products.flatMap((p) =>
-    p.colors
-      .filter((c) => c.image)
-      .map((c) => ({ src: c.image as string, alt: `${p.name} in ${c.name}`, href: `/shop/${p.id}` }))
-  );
+const HEADWEAR: CategoryId[] = ["caps", "bucket-hats"];
+const BOTTOMS: CategoryId[] = ["shorts"];
+
+/** Where a piece is worn, so outfits can be put together. */
+export function wornOn(product: Product): "head" | "top" | "bottom" {
+  if (HEADWEAR.includes(product.category)) return "head";
+  if (BOTTOMS.includes(product.category)) return "bottom";
+  return "top";
+}
+
+/** Pieces that complete an outfit first, then more of the same kind. */
+export function goesWith(product: Product, count = 4): Product[] {
+  const others = products.filter((p) => p.active && p.id !== product.id);
+  const slot = wornOn(product);
+  return [
+    ...others.filter((p) => wornOn(p) !== slot),
+    ...others.filter((p) => wornOn(p) === slot),
+  ].slice(0, count);
 }
 
 export function savings(product: Product) {

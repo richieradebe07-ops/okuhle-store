@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_ZA",
     type: "website",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Wear Something Okuhle" }],
+    images: [{ url: "/link-preview.jpg", width: 1200, height: 630, alt: "Wear Something Okuhle" }],
   },
   twitter: { card: "summary_large_image" },
 };

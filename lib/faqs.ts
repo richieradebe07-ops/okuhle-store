@@ -36,7 +36,7 @@ export const faqs: FaqSection[] = [
       },
       {
         q: "What if the size I ordered does not fit?",
-        a: "Message us on WhatsApp within 7 days of receiving it. If the piece is unworn, unwashed and still has its tags, we will arrange an exchange for a different size — you cover the return shipping, we cover sending the new one.",
+        a: "Message us on WhatsApp within 14 days of receiving it. If the piece is unworn, unwashed and still has its tags, we will arrange an exchange for a different size — you cover the return shipping, we cover sending the new one.",
       },
       {
         q: "Do you make kids or plus sizes?",

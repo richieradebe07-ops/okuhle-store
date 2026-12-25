@@ -8,7 +8,7 @@ import { useVisitorState } from "./VisitorStateProvider";
 import { site, whatsappLink } from "@/lib/site";
 
 /** These pages already have exactly one job, or their own way to add to the cart. */
-const SUPPRESSED = ["/track", "/cart", "/shop", "/fit"];
+const SUPPRESSED = ["/track", "/cart", "/shop", "/fit", "/custom"];
 
 /** The homepage hero already shows this same action, so wait until it is passed. */
 function onScroll(listener: () => void) {

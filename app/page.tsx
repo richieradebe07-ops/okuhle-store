@@ -5,6 +5,7 @@ import { ProductTile } from "@/components/ProductTile";
 import { ColourStudio } from "@/components/ColourStudio";
 import { CommunityRail } from "@/components/CommunityRail";
 import { EmailSignup } from "@/components/EmailSignup";
+import { CustomFeature } from "@/components/CustomFeature";
 import { HeroPanels } from "@/components/HeroPanels";
 import { Icon, type IconName } from "@/components/Icons";
 import { PetalLayer } from "@/components/PetalLayer";
@@ -95,6 +96,8 @@ export default function Home() {
           ))}
         </nav>
       </section>
+
+      <CustomFeature />
 
       <Section
         id="collection"

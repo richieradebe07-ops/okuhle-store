@@ -561,14 +561,14 @@ body:has(.buy-bar[data-show]) .phone-dock { visibility: hidden; }
 @media (max-width: 359px) { .header-actions a[href="/wishlist"] { display: none; } }
 
 /* Custom print tee. One gold panel in both themes, so it stands apart from the
-   white product tiles. The photos are cut-outs standing on its bottom edge. */
+   white product tiles. */
 .custom-feature { background: #c8a046; color: #0b0b0c; overflow: hidden; }
 .custom-feature__inner {
   display: grid;
   gap: 2rem;
   max-width: 1200px;
   margin: 0 auto;
-  padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 4vw, 3rem) 0;
+  padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 4vw, 3rem);
 }
 .custom-feature h2 { margin: 0; font-size: clamp(3rem, 8vw, 5.6rem); text-wrap: balance; }
 .custom-feature p { max-width: 30rem; margin: 1.25rem 0 0; font-size: 1.05rem; }
@@ -577,24 +577,13 @@ body:has(.buy-bar[data-show]) .phone-dock { visibility: hidden; }
 .custom-banner .soon-chip { margin-bottom: 0.5rem; }
 .custom-feature .btn { margin-top: 1.75rem; background: #0b0b0c; border-color: #0b0b0c; color: #f5ede0; }
 .custom-feature :focus-visible { outline-color: #0b0b0c; }
-/* Each photo fills its card to the right edge, where the original was cropped. */
-.custom-photos { display: flex; gap: 0.75rem; align-items: stretch; }
-.custom-photos figure {
-  display: flex;
-  align-items: flex-end;
-  min-width: 0;
-  margin: 0;
-  padding-top: 1.25rem;
-  overflow: hidden;
-  border-radius: 28px 28px 0 0;
-  background: #e2c37a;
-}
-.custom-photos__back { flex: 1 1 45%; }
-.custom-photos__front { flex: 1 1 55%; }
-.custom-photos img { display: block; width: 100%; height: auto; }
+/* Both photos are 3:4 and always shown whole. */
+.custom-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.custom-photos figure { margin: 0; }
+.custom-photos img { display: block; width: 100%; height: auto; border-radius: 22px; }
 @media (min-width: 900px) {
   .custom-feature__inner { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 3rem; }
-  .custom-feature__copy { align-self: center; padding-bottom: clamp(3rem, 7vw, 5rem); }
+  .custom-feature__copy { align-self: center; }
 }
 
 .custom-banner {
@@ -610,9 +599,8 @@ body:has(.buy-bar[data-show]) .phone-dock { visibility: hidden; }
   color: #0b0b0c;
   text-decoration: none;
 }
-/* Cropped to the print, which is what the banner is about. */
-.custom-banner__photo { position: relative; flex: 0 0 clamp(8rem, 24vw, 13rem); align-self: stretch; }
-.custom-banner__photo img { object-fit: cover; object-position: 50% 62%; }
+.custom-banner__photo { flex: 0 0 clamp(6.5rem, 26vw, 9rem); margin: 0.6rem 0 0.6rem 0.6rem; }
+.custom-banner__photo img { display: block; width: 100%; height: auto; border-radius: 18px; }
 .custom-banner__copy { flex: 1; min-width: 0; padding-block: 1rem; font-size: 0.92rem; }
 .custom-banner__copy strong { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 600; line-height: 1.1; margin-bottom: 0.3rem; }
 .custom-banner__cta { padding: 0.8rem 1.4rem; border-radius: 999px; background: #0b0b0c; color: #f5ede0; font-size: 0.85rem; white-space: nowrap; }

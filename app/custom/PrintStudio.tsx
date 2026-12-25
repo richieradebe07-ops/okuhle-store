@@ -8,8 +8,8 @@ import { cleanWords, customTee, layoutPrint } from "@/lib/customTee";
 import { getProduct } from "@/lib/products";
 import { site } from "@/lib/site";
 
-/** The same shirt colours as the regular T-Shirt. */
-const { colors } = getProduct("t-shirt")!;
+/** White, like the shirt in the photos, then the regular T-Shirt's colours. */
+const colors = [{ name: "White", hex: "#eff1f0" }, ...getProduct("t-shirt")!.colors];
 
 const EXAMPLE = "YOUR NAME";
 

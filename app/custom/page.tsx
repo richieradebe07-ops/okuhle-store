@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Your words on the back — OKUHLE",
     description,
     url: "/custom",
-    images: [{ url: "/gallery/custom/link-preview.jpg", width: 1200, height: 630, alt: "A custom Okuhle tee, front and back" }],
+    images: [{ url: "/gallery/custom/custom-tee-link.jpg", width: 1200, height: 630, alt: "A custom Okuhle tee, front and back" }],
   },
 };
 

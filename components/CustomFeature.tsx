@@ -2,26 +2,26 @@ import Image from "next/image";
 import Link from "next/link";
 import { customTee } from "@/lib/customTee";
 
-/** The two sides of one real custom tee, cut out so the shirt carries the panel. */
+/** The two sides of one real custom tee, shown whole, never cropped. */
 export function CustomPhotos() {
   return (
     <div className="custom-photos">
-      <figure className="custom-photos__back">
+      <figure>
         <Image
-          src="/gallery/custom/print-tee-back.webp"
+          src="/gallery/custom/custom-tee-back.jpg"
           alt="The back of a white tee with a small OHY and the name RICHARD printed across the shoulders"
-          width={612}
-          height={1007}
-          sizes="(max-width: 900px) 45vw, 330px"
+          width={1200}
+          height={1600}
+          sizes="(max-width: 900px) 50vw, 330px"
         />
       </figure>
-      <figure className="custom-photos__front">
+      <figure>
         <Image
-          src="/gallery/custom/print-tee-front.webp"
+          src="/gallery/custom/custom-tee-front.jpg"
           alt="The same white tee from the front, with the Okuhle emblem"
-          width={1224}
+          width={1200}
           height={1600}
-          sizes="(max-width: 900px) 55vw, 420px"
+          sizes="(max-width: 900px) 50vw, 330px"
         />
       </figure>
     </div>
@@ -57,7 +57,7 @@ export function CustomBanner() {
   return (
     <Link className="custom-banner" href={customTee.href}>
       <span className="custom-banner__photo">
-        <Image src="/gallery/custom/print-tee-back.webp" alt="" fill sizes="220px" />
+        <Image src="/gallery/custom/custom-tee-back.jpg" alt="" width={1200} height={1600} sizes="150px" />
       </span>
       <span className="custom-banner__copy">
         <span className="soon-chip">Coming soon</span>

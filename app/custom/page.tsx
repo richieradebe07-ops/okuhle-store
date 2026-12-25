@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import { Metamorphous } from "next/font/google";
 import { CustomPhotos } from "@/components/CustomFeature";
 import { Container, PageHeader } from "@/components/Section";
-import { daysLabel, production } from "@/lib/delivery";
 import { PrintStudio } from "./PrintStudio";
 
 const print = Metamorphous({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-print" });
 
 const description =
-  "Put your name or your own words on the back of an Okuhle tee. Choose the shirt colour, see it, and order on WhatsApp.";
+  "Coming soon: your name or your own words on the back of an Okuhle tee. Try your words and shirt colour now.";
 
 export const metadata: Metadata = {
   title: "Custom Print Tee",
@@ -25,9 +24,9 @@ export default function CustomPage() {
   return (
     <div className={print.variable}>
       <PageHeader
-        eyebrow="Custom print"
+        eyebrow="Coming soon"
         title="Your words on the back"
-        lead="Type what you want printed and pick the shirt colour. The Okuhle emblem stays on the front."
+        lead="You can't order this one yet, but you can try it. Type your words, pick a shirt colour and see how it looks."
       />
       <Container style={{ padding: "2rem clamp(1rem, 4vw, 3rem) 4rem" }}>
         <PrintStudio />
@@ -39,9 +38,7 @@ export default function CustomPage() {
               One we made for Richard
             </h2>
             <p>
-              His name across the shoulders, a small OHY above it, and the emblem on the front. Every
-              piece is made to order in {daysLabel(production)}, once we&apos;ve agreed the details
-              with you.
+              His name across the shoulders, a small OHY above it, and the Okuhle emblem on the front.
             </p>
           </div>
           <CustomPhotos />

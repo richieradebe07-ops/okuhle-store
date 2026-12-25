@@ -34,15 +34,16 @@ export function CustomFeature() {
     <section className="custom-feature" aria-labelledby="custom-feature-title">
       <div className="custom-feature__inner">
         <div className="custom-feature__copy">
+          <span className="soon-chip">Coming soon</span>
           <h2 id="custom-feature-title" className="display-huge">
             Your words on the back
           </h2>
           <p>
-            Richard put his name on his. Choose what yours says, pick the shirt colour, and we print
-            it for you.
+            Richard put his name on his. Soon you can put your own words on yours. Try it out and see
+            how it looks.
           </p>
           <Link className="btn" href={customTee.href}>
-            Design yours
+            Try your design
           </Link>
         </div>
         <CustomPhotos />
@@ -59,10 +60,11 @@ export function CustomBanner() {
         <Image src="/gallery/custom/print-tee-back.webp" alt="" fill sizes="220px" />
       </span>
       <span className="custom-banner__copy">
+        <span className="soon-chip">Coming soon</span>
         <strong>{customTee.name}</strong>
         <span>Your name or your words on the back, in the colour you choose.</span>
       </span>
-      <span className="custom-banner__cta">Design yours</span>
+      <span className="custom-banner__cta">Try your design</span>
     </Link>
   );
 }

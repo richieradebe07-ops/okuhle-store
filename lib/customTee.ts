@@ -1,15 +1,12 @@
-import type { ProductColor } from "./products";
-
 /**
  * The custom print tee: the customer's own words on the back, in the shirt
- * colour they choose. Kept out of the product list because it has no price
- * yet, and everything in that list can be added to the cart.
+ * colour they choose. Coming soon: people can try the design, but it has no
+ * price and can't be ordered, so it stays out of the product list, where
+ * everything can be added to the cart.
  */
 export const customTee = {
   name: "Custom Print Tee",
   href: "/custom",
-  /** In rand. While this is null the page says the price is confirmed on WhatsApp. */
-  price: null as number | null,
   /** Longest wording the preview takes. */
   maxLetters: 24,
 };
@@ -48,21 +45,4 @@ export function layoutPrint(words: string, box: { width: number; height: number;
     for (let j = i + 1; j < parts.length; j++) consider([join(0, i), join(i, j), join(j)]);
   }
   return { ...best, lineHeight: best.size * LINE_HEIGHT };
-}
-
-export function customTeeMessage(
-  shop: string,
-  choice: { words: string; colour: ProductColor; size: string }
-) {
-  return [
-    `Hi ${shop}! I'd like a custom print tee:`,
-    "",
-    `• Words on the back: "${cleanWords(choice.words)}"`,
-    `• Shirt colour: ${choice.colour.name}`,
-    `• Size: ${choice.size}`,
-    "",
-    customTee.price === null
-      ? "What will it cost, and is this colour available?"
-      : `Price on the site: R${customTee.price}. Is this available?`,
-  ].join("\n");
 }

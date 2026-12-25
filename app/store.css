@@ -572,6 +572,9 @@ body:has(.buy-bar[data-show]) .phone-dock { visibility: hidden; }
 }
 .custom-feature h2 { margin: 0; font-size: clamp(3rem, 8vw, 5.6rem); text-wrap: balance; }
 .custom-feature p { max-width: 30rem; margin: 1.25rem 0 0; font-size: 1.05rem; }
+.soon-chip { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px; background: #0b0b0c; color: #f5ede0; font-size: 0.8rem; font-weight: 500; }
+.custom-feature .soon-chip { margin-bottom: 1.25rem; }
+.custom-banner .soon-chip { margin-bottom: 0.5rem; }
 .custom-feature .btn { margin-top: 1.75rem; background: #0b0b0c; border-color: #0b0b0c; color: #f5ede0; }
 .custom-feature :focus-visible { outline-color: #0b0b0c; }
 /* Each photo fills its card to the right edge, where the original was cropped. */
@@ -616,7 +619,7 @@ body:has(.buy-bar[data-show]) .phone-dock { visibility: hidden; }
 .custom-banner:hover .custom-banner__cta { background: #2b2620; }
 @media (max-width: 699px) {
   .custom-banner__cta { display: none; }
-  .custom-banner__copy > span { text-decoration: underline; text-underline-offset: 0.2em; }
+  .custom-banner__copy > span:last-child { text-decoration: underline; text-underline-offset: 0.2em; }
 }
 
 .print-studio { display: grid; gap: 2rem; }
@@ -630,10 +633,9 @@ body:has(.buy-bar[data-show]) .phone-dock { visibility: hidden; }
 .tee__print .tee__ohy { font-size: 11px; stroke-width: 0; }
 .print-studio__form { display: grid; gap: 1.6rem; align-content: start; }
 .print-studio__form input { min-height: 52px; font-size: 1.1rem; border-color: color-mix(in srgb, var(--fg) 45%, transparent); }
-.print-studio__form input[aria-invalid] { border-color: #c0392b; }
 .print-studio__form label { display: block; }
 .print-studio__form input + .muted-small { margin-top: 0.5rem; }
-.print-studio__order p { margin: 0 0 0.9rem; }
+.print-studio__soon p { margin: 0 0 0.9rem; }
 @media (min-width: 900px) {
   .print-studio { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
   .print-studio__stage { position: sticky; top: 6rem; align-self: start; }

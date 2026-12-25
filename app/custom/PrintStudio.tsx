@@ -1,46 +1,30 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Sizes, Swatches } from "@/components/ProductOptions";
-import { SizeGuide } from "@/components/SizeGuide";
+import Link from "next/link";
+import { useState } from "react";
+import { Swatches } from "@/components/ProductOptions";
 import { inkOn } from "@/lib/colours";
-import { cleanWords, customTee, customTeeMessage, layoutPrint } from "@/lib/customTee";
+import { cleanWords, customTee, layoutPrint } from "@/lib/customTee";
 import { getProduct } from "@/lib/products";
-import { formatRand, site, whatsappLink } from "@/lib/site";
+import { site } from "@/lib/site";
 
-/** Shirt colours and sizes come from the baggy tee, the shop's tee that comes in white. */
-const { colors, sizes, category } = getProduct("baggy-tee")!;
+/** The same shirt colours as the regular T-Shirt. */
+const { colors } = getProduct("t-shirt")!;
 
 const EXAMPLE = "YOUR NAME";
 
 export function PrintStudio() {
   const [words, setWords] = useState("");
   const [colour, setColour] = useState(colors[0]);
-  const [size, setSize] = useState<string | null>(null);
-  const [error, setError] = useState<{ field: "words" | "size"; text: string } | null>(null);
-  const wordsRef = useRef<HTMLInputElement>(null);
-  const sizeRef = useRef<HTMLDivElement>(null);
 
   const typed = cleanWords(words);
-
-  function checkFirst(e: React.MouseEvent) {
-    if (!typed) {
-      e.preventDefault();
-      setError({ field: "words", text: "Type the words you want on the back." });
-      wordsRef.current?.focus();
-    } else if (!size) {
-      e.preventDefault();
-      setError({ field: "size", text: "Pick a size first." });
-      sizeRef.current?.querySelector("button")?.focus();
-    }
-  }
 
   return (
     <div className="print-studio">
       <div className="print-studio__stage">
         <TeeBack words={typed || EXAMPLE} faint={!typed} hex={colour.hex} colour={colour.name} />
         <p className="muted-small">
-          A guide to the look. We confirm the lettering and print colour with you before we print.
+          A guide to the look. The final lettering and print colour may differ.
         </p>
       </div>
 
@@ -50,7 +34,6 @@ export function PrintStudio() {
             Words on the back
           </label>
           <input
-            ref={wordsRef}
             id="print-words"
             type="text"
             value={words}
@@ -60,22 +43,14 @@ export function PrintStudio() {
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint="done"
-            required
-            aria-invalid={error?.field === "words" || undefined}
-            aria-describedby="print-words-hint print-words-error"
-            onChange={(e) => {
-              setWords(e.target.value);
-              setError(null);
-            }}
+            aria-describedby="print-words-hint"
+            onChange={(e) => setWords(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.nativeEvent.isComposing) e.currentTarget.blur();
             }}
           />
           <p id="print-words-hint" className="muted-small">
-            Up to {customTee.maxLetters} letters and spaces, printed the way you type it.
-          </p>
-          <p id="print-words-error" role="status" className="cart-note" data-error="">
-            {error?.field === "words" ? error.text : ""}
+            Up to {customTee.maxLetters} letters and spaces.
           </p>
         </div>
 
@@ -86,45 +61,13 @@ export function PrintStudio() {
           <Swatches colours={colors} active={colour.name} onPick={setColour} />
         </div>
 
-        <div ref={sizeRef}>
-          <p className="field-label">
-            Size <strong>{size ?? "Pick one"}</strong>
-          </p>
-          <Sizes
-            sizes={sizes}
-            active={size}
-            onPick={(s) => {
-              setSize(s);
-              setError(null);
-            }}
-          />
-          <SizeGuide
-            category={category}
-            productName={customTee.name}
-            fit="Tell us the size you usually wear."
-          />
-          <p role="status" className="cart-note" data-error="">
-            {error?.field === "size" ? error.text : ""}
-          </p>
-        </div>
-
-        <div className="print-studio__order">
+        <div className="print-studio__soon">
           <p>
-            {customTee.price === null
-              ? "We confirm the price with you on WhatsApp before you pay anything."
-              : formatRand(customTee.price)}
+            <strong>Coming soon.</strong> Join the list to hear about new drops.
           </p>
-          <a
-            className="btn btn-wide"
-            href={whatsappLink(
-              customTeeMessage(site.name, { words: typed, colour, size: size ?? "" })
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={checkFirst}
-          >
-            Order on WhatsApp
-          </a>
+          <Link className="btn btn-wide" href="/#join">
+            Join the list
+          </Link>
         </div>
       </div>
     </div>

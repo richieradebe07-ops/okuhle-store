@@ -65,7 +65,7 @@ export const faqs: FaqSection[] = [
       },
       {
         q: "Can I customise a piece?",
-        a: "Yes. On the Your print page you choose the words on the back of a tee and the shirt colour. For anything else, like custom emblem placement or numbers on another piece, ask on WhatsApp before you order so we can confirm what is possible and what it costs.",
+        a: "Within reason. Colour and size are always yours to choose. A tee with your own words on the back is coming soon, and you can try the design on the Your print page. For custom emblem placement, names or numbers, ask on WhatsApp before you order so we can confirm what is possible and what it costs.",
       },
     ],
   },

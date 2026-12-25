@@ -61,6 +61,13 @@ export const quickReplies: Reply[] = [
     action: { label: "See the range", href: "/shop" },
   },
   {
+    id: "custom",
+    question: "My own print on a tee",
+    answer: () =>
+      "Yes. Choose the words for the back and the shirt colour, and see how it looks. You send the order on WhatsApp and we confirm the details and the price before you pay.",
+    action: { label: "Design yours", href: "/custom" },
+  },
+  {
     id: "location",
     question: "Where are you based?",
     answer: () =>

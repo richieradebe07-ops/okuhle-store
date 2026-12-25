@@ -559,3 +559,84 @@ body:has(.buy-bar[data-show]) .phone-dock { visibility: hidden; }
 
 /* The smallest phones have no room for four header buttons, and Saved is in the dock. */
 @media (max-width: 359px) { .header-actions a[href="/wishlist"] { display: none; } }
+
+/* Custom print tee. One gold panel in both themes, so it stands apart from the
+   white product tiles. The photos are cut-outs standing on its bottom edge. */
+.custom-feature { background: #c8a046; color: #0b0b0c; overflow: hidden; }
+.custom-feature__inner {
+  display: grid;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 4vw, 3rem) 0;
+}
+.custom-feature h2 { margin: 0; font-size: clamp(3rem, 8vw, 5.6rem); text-wrap: balance; }
+.custom-feature p { max-width: 30rem; margin: 1.25rem 0 0; font-size: 1.05rem; }
+.custom-feature .btn { margin-top: 1.75rem; background: #0b0b0c; border-color: #0b0b0c; color: #f5ede0; }
+.custom-feature :focus-visible { outline-color: #0b0b0c; }
+/* Each photo fills its card to the right edge, where the original was cropped. */
+.custom-photos { display: flex; gap: 0.75rem; align-items: stretch; }
+.custom-photos figure {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+  margin: 0;
+  padding-top: 1.25rem;
+  overflow: hidden;
+  border-radius: 28px 28px 0 0;
+  background: #e2c37a;
+}
+.custom-photos__back { flex: 1 1 45%; }
+.custom-photos__front { flex: 1 1 55%; }
+.custom-photos img { display: block; width: 100%; height: auto; }
+@media (min-width: 900px) {
+  .custom-feature__inner { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 3rem; }
+  .custom-feature__copy { align-self: center; padding-bottom: clamp(3rem, 7vw, 5rem); }
+}
+
+.custom-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  min-height: 8.5rem;
+  margin-bottom: 2rem;
+  padding-right: clamp(1rem, 3vw, 2rem);
+  overflow: hidden;
+  border-radius: 26px;
+  background: #c8a046;
+  color: #0b0b0c;
+  text-decoration: none;
+}
+/* Cropped to the print, which is what the banner is about. */
+.custom-banner__photo { position: relative; flex: 0 0 clamp(8rem, 24vw, 13rem); align-self: stretch; }
+.custom-banner__photo img { object-fit: cover; object-position: 50% 62%; }
+.custom-banner__copy { flex: 1; min-width: 0; padding-block: 1rem; font-size: 0.92rem; }
+.custom-banner__copy strong { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 600; line-height: 1.1; margin-bottom: 0.3rem; }
+.custom-banner__cta { padding: 0.8rem 1.4rem; border-radius: 999px; background: #0b0b0c; color: #f5ede0; font-size: 0.85rem; white-space: nowrap; }
+.custom-banner:hover .custom-banner__cta { background: #2b2620; }
+@media (max-width: 699px) {
+  .custom-banner__cta { display: none; }
+  .custom-banner__copy > span { text-decoration: underline; text-underline-offset: 0.2em; }
+}
+
+.print-studio { display: grid; gap: 2rem; }
+.print-studio__stage { display: grid; gap: 0.9rem; justify-items: center; align-content: start; text-align: center; }
+.tee { width: 100%; max-width: 32rem; height: auto; padding: 4%; border-radius: 28px; background: var(--bg-sunken); }
+.tee__cloth { fill: var(--tee); stroke: rgba(11, 11, 12, 0.35); stroke-width: 1; transition: fill 0.3s ease; }
+[data-theme="dark"] .tee__cloth { stroke: rgba(243, 236, 225, 0.35); }
+.tee__fold { fill: none; stroke: #0b0b0c; stroke-opacity: 0.16; stroke-width: 1.4; stroke-linecap: round; }
+.tee__print { fill: var(--tee-ink); text-anchor: middle; font-family: var(--font-print), var(--font-display), serif; }
+.tee__print text { stroke: var(--tee-ink); stroke-width: 0.6; }
+.tee__print .tee__ohy { font-size: 11px; stroke-width: 0; }
+.print-studio__form { display: grid; gap: 1.6rem; align-content: start; }
+.print-studio__form input { min-height: 52px; font-size: 1.1rem; border-color: color-mix(in srgb, var(--fg) 45%, transparent); }
+.print-studio__form input[aria-invalid] { border-color: #c0392b; }
+.print-studio__form label { display: block; }
+.print-studio__form input + .muted-small { margin-top: 0.5rem; }
+.print-studio__order p { margin: 0 0 0.9rem; }
+@media (min-width: 900px) {
+  .print-studio { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
+  .print-studio__stage { position: sticky; top: 6rem; align-self: start; }
+}
+/* On a phone the shirt stays small enough to see it change while typing. */
+@media (max-width: 899px) { .tee { max-width: min(100%, 42svh); } }

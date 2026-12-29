@@ -570,6 +570,7 @@ body:has(.buy-bar[data-show]) .phone-dock { visibility: hidden; }
   margin: 0 auto;
   padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 4vw, 3rem);
 }
+.custom-feature__inner + .custom-feature__inner { padding-top: 0; }
 .custom-feature h2 { margin: 0; font-size: clamp(3rem, 8vw, 5.6rem); text-wrap: balance; }
 .custom-feature p { max-width: 30rem; margin: 1.25rem 0 0; font-size: 1.05rem; }
 .soon-chip { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px; background: #0b0b0c; color: #f5ede0; font-size: 0.8rem; font-weight: 500; }

@@ -64,7 +64,7 @@ export const legal = {
       active: false,
     },
     {
-      name: "Netlify",
+      name: "Vercel",
       purpose: "Hosting this website and serving its pages",
       crossBorder: true,
       note: "Servers outside South Africa. Receives standard web request data.",

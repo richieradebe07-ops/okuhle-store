@@ -174,3 +174,51 @@ const wornPhotos: Record<string, CommunityShot[]> = {
 };
 
 export const wornBy = (productId: string) => wornPhotos[productId] ?? [];
+
+export type AccordionPanel = CommunityShot & {
+  letter: string;
+  width: number;
+  height: number;
+  /** Where the face is in the photo, so a closed strip still shows it. */
+  x: string;
+  y: string;
+  title: string;
+  action: string;
+  href: string;
+};
+
+const panel = (file: string, rest: Omit<AccordionPanel, "src" | "alt">): AccordionPanel => ({
+  ...pick(file)[0],
+  ...rest,
+});
+
+/**
+ * The home page accordion: six people, one for each letter of OKUHLE. A panel
+ * links to a piece only when `wornPhotos` lists its photo for that piece.
+ */
+export const communityAccordion: AccordionPanel[] = [
+  panel("woman-white-emblem-tee-outdoors.jpg", {
+    letter: "O", width: 1050, height: 1400, x: "48%", y: "26%",
+    title: "Out in the sun", action: "Shop T-shirts", href: "/shop/t-shirt",
+  }),
+  panel("okuhle-polo-pavilion-westville.jpg", {
+    letter: "K", width: 1050, height: 1400, x: "43%", y: "22%",
+    title: "The Pavilion, Westville", action: "Shop golf tees", href: "/shop/golf-tee",
+  }),
+  panel("terminator-tee-front.jpg", {
+    letter: "U", width: 960, height: 1280, x: "57%", y: "8%",
+    title: "Bright in pink", action: "Shop T-shirts", href: "/shop/t-shirt",
+  }),
+  panel("gold-emblem-tee-hillside-front.jpg", {
+    letter: "H", width: 788, height: 1400, x: "60%", y: "41%",
+    title: "Above Pietermaritzburg", action: "Shop T-shirts", href: "/shop/t-shirt",
+  }),
+  panel("at-the-beach.jpg", {
+    letter: "L", width: 1050, height: 1400, x: "51%", y: "17%",
+    title: "Down at the beach", action: "Shop shorts", href: "/shop/shorts",
+  }),
+  panel("toddler-bucket-hat-yellow-longsleeve-outdoor.jpg", {
+    letter: "E", width: 1200, height: 1600, x: "49%", y: "19%",
+    title: "Mvundlweni, where it started", action: "Read our story", href: "/about",
+  }),
+];

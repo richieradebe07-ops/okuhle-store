@@ -458,6 +458,112 @@ body:has(.buy-bar[data-show]) .phone-dock { visibility: hidden; }
 .lightbox__bar { display: flex; align-items: center; gap: 1rem; padding: 0.75rem; }
 .lightbox__bar p { flex: 1; margin: 0; font-size: 0.86rem; text-align: center; }
 
+/* Home: photo accordion. It continues the hero, so it is dark in both themes
+   and each letter sits on the same glass as the hero panels. */
+.accordion-band { position: relative; margin-top: -1px; padding: 0.5rem 0 clamp(3rem, 7vw, 5.5rem); background: #0b0b0c; color: var(--fg); }
+/* Fades the foot of the hero photo into this section. */
+.accordion-band::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 5.5rem;
+  background: linear-gradient(to top, #0b0b0c, transparent);
+  pointer-events: none;
+}
+.accordion {
+  --shift: 0.6s var(--glass-ease);
+  position: relative;
+  display: flex;
+  gap: 0.6rem;
+  height: clamp(28rem, 74svh, 40rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.accordion li {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #141416;
+  transition: flex-grow var(--shift);
+}
+.accordion li[data-open] { flex-grow: 4.5; }
+.accordion a { position: absolute; inset: 0; color: var(--fg); text-decoration: none; }
+/* The photo keeps one size, so a panel uncovers it instead of stretching it. */
+.accordion img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(60vw, 45rem);
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--y);
+  transform: translateX(calc(var(--x) * -1));
+  filter: brightness(0.62) saturate(0.75);
+  transition: filter var(--shift);
+}
+.accordion li[data-open] img { filter: none; }
+.accordion__plate {
+  /* A stronger tint than the hero's, because white tees sit behind it. */
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.09)), rgba(20, 20, 22, 0.76);
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  width: calc(100% - 1rem);
+  height: 5.25rem;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.accordion__letter {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: min(100%, 6rem);
+  font: 500 clamp(2.6rem, 5vw, 3.8rem) / 1 var(--font-display);
+  transition: color 0.35s;
+}
+.accordion li[data-open] .accordion__letter { color: var(--gold-bright); }
+.accordion__info {
+  position: absolute;
+  left: 1.15rem;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  gap: 0.25rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.accordion li[data-open] .accordion__info { opacity: 1; transition: opacity 0.3s 0.25s; }
+.accordion__info strong { font: 600 clamp(1.2rem, 2vw, 1.6rem) / 1.1 var(--font-display); }
+.accordion__info span { font-size: 0.88rem; text-decoration: underline; text-underline-offset: 0.3em; }
+/* The ring is drawn on top, because the photo would cover an outline on the link. */
+.accordion a:focus-visible { outline: none; }
+.accordion a:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--gold-bright);
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px #0b0b0c;
+}
+.accordion a { border-radius: 26px; }
+@media (max-width: 700px) {
+  .accordion { flex-direction: column; gap: 0.5rem; height: 46rem; }
+  .accordion li { border-radius: 22px; }
+  .accordion li[data-open] { flex-grow: 5; }
+  /* Full width at every height, so --y alone keeps the face in the strip. */
+  .accordion img { left: 0; width: 100%; transform: none; }
+  .accordion__plate { width: 4.4rem; height: calc(100% - 1rem); max-height: 4.75rem; border-radius: 16px; transition: width var(--shift); }
+  .accordion li[data-open] .accordion__plate { width: calc(100% - 1rem); }
+  .accordion__letter { width: 4.4rem; }
+}
+
 /* Colour studio */
 .studio {
   padding: clamp(2.5rem, 6vw, 5rem) 0;

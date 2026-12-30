@@ -8,10 +8,11 @@ import { EmailSignup } from "@/components/EmailSignup";
 import { CustomFeature } from "@/components/CustomFeature";
 import { HeroPanels } from "@/components/HeroPanels";
 import { Icon, type IconName } from "@/components/Icons";
+import { PhotoAccordion } from "@/components/PhotoAccordion";
 import { PetalLayer } from "@/components/PetalLayer";
 import { BrandStatement } from "@/components/BrandStatement";
 import { getProduct, type Product } from "@/lib/products";
-import { communityHighlights } from "@/lib/community";
+import { communityAccordion, communityHighlights } from "@/lib/community";
 import { daysLabel, production } from "@/lib/delivery";
 import { site } from "@/lib/site";
 import { layBy } from "@/lib/loyalty";
@@ -95,6 +96,13 @@ export default function Home() {
             </a>
           ))}
         </nav>
+      </section>
+
+      {/* Carries straight on from the hero: same dark ground, same glass. */}
+      <section className="on-photo accordion-band" aria-label="OKUHLE, worn in KwaZulu-Natal">
+        <Container>
+          <PhotoAccordion panels={communityAccordion} />
+        </Container>
       </section>
 
       <CustomFeature />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Metamorphous } from "next/font/google";
-import { CustomPhotos } from "@/components/CustomFeature";
+import { CustomPhotos, mluja } from "@/components/CustomFeature";
 import { Container, PageHeader } from "@/components/Section";
 import { PrintStudio } from "./PrintStudio";
 
@@ -42,6 +42,15 @@ export default function CustomPage() {
             </p>
           </div>
           <CustomPhotos />
+        </div>
+        <div className="custom-feature__inner">
+          <div className="custom-feature__copy">
+            <h2 className="display-huge">And one in black</h2>
+            <p>
+              MLUJA in white across the shoulders, with the Okuhle emblem on the chest and the sleeve.
+            </p>
+          </div>
+          <CustomPhotos sides={mluja} />
         </div>
       </section>
     </div>

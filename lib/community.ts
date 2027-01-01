@@ -127,6 +127,10 @@ export const communityShots: CommunityShot[] = [
     src: "/gallery/community/toddler-yellow-longsleeve-bucket-hat-hallway.jpg",
     alt: "A young OKUHLE fan in the yellow long-sleeve and bucket hat",
   },
+  {
+    src: "/gallery/custom/mluja-tee-front.jpg",
+    alt: "The black OKUHLE tee with the white emblem, out on a green hillside above the sea",
+  },
 ];
 
 const pick = (...files: string[]) =>
@@ -137,6 +141,7 @@ const pick = (...files: string[]) =>
 /** The home page row. */
 export const communityHighlights = pick(
   "woman-white-emblem-tee-outdoors.jpg",
+  "mluja-tee-front.jpg",
   "man-black-polo-shorts-parking-lot.jpg",
   "terminator-tee-front.jpg",
   "gold-emblem-tee-brick-wall-front.jpg",

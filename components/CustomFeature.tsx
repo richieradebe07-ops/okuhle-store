@@ -2,28 +2,47 @@ import Image from "next/image";
 import Link from "next/link";
 import { customTee } from "@/lib/customTee";
 
+type Side = { src: string; alt: string; width: number; height: number };
+
+const richard: Side[] = [
+  {
+    src: "/gallery/custom/custom-tee-back.jpg",
+    alt: "The back of a white tee with a small OHY and the name RICHARD printed across the shoulders",
+    width: 1200,
+    height: 1600,
+  },
+  {
+    src: "/gallery/custom/custom-tee-front.jpg",
+    alt: "The same white tee from the front, with the Okuhle emblem",
+    width: 1200,
+    height: 1600,
+  },
+];
+
+export const mluja: Side[] = [
+  {
+    src: "/gallery/custom/mluja-tee-back.jpg",
+    alt: "The back of a black tee with a small OHY and MLUJA printed in white across the shoulders",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: "/gallery/custom/mluja-tee-front.jpg",
+    alt: "The same black tee from the front, with a small white Okuhle emblem on the chest",
+    width: 960,
+    height: 1280,
+  },
+];
+
 /** The two sides of one real custom tee, shown whole, never cropped. */
-export function CustomPhotos() {
+export function CustomPhotos({ sides = richard }: { sides?: Side[] }) {
   return (
     <div className="custom-photos">
-      <figure>
-        <Image
-          src="/gallery/custom/custom-tee-back.jpg"
-          alt="The back of a white tee with a small OHY and the name RICHARD printed across the shoulders"
-          width={1200}
-          height={1600}
-          sizes="(max-width: 900px) 50vw, 330px"
-        />
-      </figure>
-      <figure>
-        <Image
-          src="/gallery/custom/custom-tee-front.jpg"
-          alt="The same white tee from the front, with the Okuhle emblem"
-          width={1200}
-          height={1600}
-          sizes="(max-width: 900px) 50vw, 330px"
-        />
-      </figure>
+      {sides.map((side) => (
+        <figure key={side.src}>
+          <Image {...side} alt={side.alt} sizes="(max-width: 900px) 50vw, 330px" />
+        </figure>
+      ))}
     </div>
   );
 }
